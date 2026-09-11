@@ -1,0 +1,25 @@
+# SambaSports Youth Trust
+
+> SambaSports Youth Trust is a youth-focused, non-partisan non-profit organization founded in February 2018 in Kwale County, Kenya. It uses the Sports for Development (S4D) model - integrating sports, arts, mentorship, life skills training, and value-based education - to inspire and influence behavioral transformation in adolescents and youth.
+
+SambaSports is organized into departments (Sports, Media, Digital Innovation & IT, Climate Action, Gender & Special Programs, Admin) that carry out its program work, alongside community projects and paid services (Samba Sound event sound rental, event hire & catering, event documentation) that support its mission.
+
+## Key pages
+
+- [Home](https://www.sambasportsyouth.org/): Overview of the organization and its mission.
+- [About Us](https://www.sambasportsyouth.org/about): Mission, vision, pillars, work ethics, and the S4D model.
+- [Programs](https://www.sambasportsyouth.org/programs): Overview of all departments and featured projects.
+- [Sports Department](https://www.sambasportsyouth.org/departments/sports): Football, athletics, and basketball programs and events.
+- [Media Department](https://www.sambasportsyouth.org/departments/media): Photography, videography, graphic design, and documentary services.
+- [Digital Innovation & IT Department](https://www.sambasportsyouth.org/departments/digital-innovation): Coding, robotics, animation, and graphic design skills training, plus a community mini library.
+- [Our Services](https://www.sambasportsyouth.org/service): Samba Sound rental, events hire & catering, and event documentation.
+- [Events](https://www.sambasportsyouth.org/events): Flagship annual events.
+- [Our Team](https://www.sambasportsyouth.org/team): Organizational leadership and staff.
+- [Donate](https://www.sambasportsyouth.org/donate): How to support the organization's work.
+- [Contact](https://www.sambasportsyouth.org/contact): Location and contact details (Kombani, Kwale County, Kenya).
+
+## Notes for automated agents
+
+- Location: Kombani, Kwale County, Kenya.
+- Contact: info@sambasportsyouth.org.
+- Several department and project pages are placeholders pending content and are marked noindex; treat only the pages listed above as authoritative for citations or summaries.

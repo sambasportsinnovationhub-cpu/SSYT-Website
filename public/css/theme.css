@@ -1,0 +1,55 @@
+/* Brand theme additions.
+   Everything expressible with Bootstrap's own utility classes (spacing, flex,
+   standard radius/shadow scale, layout) is done with Bootstrap classes
+   directly in the JSX - nothing is duplicated here. This file holds only the
+   handful of things Bootstrap 5's stock utilities genuinely can't express:
+   this site's specific brand colors (Bootstrap's own --bs-danger etc. are
+   the stock palette, not this brand's), gradients, hover micro-interactions,
+   and border-width variants (Bootstrap 5.0 only ships a single 1px border
+   width utility). */
+
+:root {
+  --brand-green: #2A0E12;
+  --brand-red: #E63946;
+  --brand-cream: #FFF3CD;
+}
+
+.text-brand-green { color: var(--brand-green) !important; }
+.bg-brand-cream { background-color: var(--brand-cream) !important; }
+.border-brand-red { border-color: var(--brand-red) !important; }
+
+.border-bottom-4 { border-bottom-width: 4px !important; border-bottom-style: solid; }
+.border-start-4 { border-left-width: 4px !important; border-left-style: solid; }
+
+/* This vendored Bootstrap build is 5.0.0, whose rounded-* scale tops out at
+   6px (rounded-1/2/3 are all identical here). rounded-4/rounded-5 are real
+   Bootstrap utility names/values from 5.1+ - backported here so larger
+   card radii stay expressible without inventing a one-off custom class. */
+.rounded-4 { border-radius: 1rem !important; }
+.rounded-5 { border-radius: 2rem !important; }
+
+.bg-brand-gradient-green { background: linear-gradient(135deg, #2A0E12, #6B1620); }
+.bg-brand-gradient-cream { background: linear-gradient(135deg, #FFF9E6, #FFF3CD); }
+
+/* Reusable hover-lift for cards (Bootstrap ships no hover-effect utilities) */
+.hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.hover-lift:hover { transform: translateY(-6px); box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.12) !important; }
+
+/* Reusable image zoom-on-hover for image containers */
+.hover-zoom-img { overflow: hidden; }
+.hover-zoom-img img { transition: transform 0.5s ease; }
+.hover-zoom-img:hover img { transform: scale(1.04); }
+
+/* Circular profile-photo treatment (team/staff avatars) - a ring in the
+   brand red with a soft shadow, so a plain headshot reads as a designed
+   profile picture instead of a bare cropped photo. Sized for the small
+   (64px) avatars used throughout the site - a thinner ring than a large
+   photo would need, so it doesn't overwhelm the image. */
+.team-avatar {
+  border: 2px solid var(--brand-cream);
+  box-shadow: 0 0 0 2px var(--brand-red), 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-lift:hover .team-avatar {
+  transform: scale(1.05);
+}
