@@ -464,7 +464,14 @@
     transform: scale(1.05);
 }
 
-/* Modern circular nav buttons instead of the old bare arrow glyphs */
+/* Modern circular nav buttons instead of the old bare arrow glyphs.
+   Always visible (not hover-gated): a hover-only reveal means touch/mobile
+   visitors - who have no hover state at all - would never see a way to
+   advance the carousel except by guessing they can swipe. The +70px width
+   floats the buttons just outside the card on wide screens; that same fixed
+   offset would push them past the edge of a narrow viewport and cause
+   horizontal overflow, so it's dialed back below 992px where the card
+   itself is closer to full-width. */
 .testimonial-carousel .owl-nav {
     position: absolute;
     width: calc(100% + 70px);
@@ -473,14 +480,7 @@
     transform: translate(-50%, -50%);
     display: flex;
     justify-content: space-between;
-    opacity: 0;
-    transition: .3s;
     z-index: 2;
-    pointer-events: none;
-}
-
-.testimonial-carousel:hover .owl-nav {
-    opacity: 1;
 }
 
 .testimonial-carousel .owl-nav .owl-prev,
@@ -496,7 +496,18 @@
     font-size: 16px;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
     transition: .25s;
-    pointer-events: auto;
+}
+
+@media (max-width: 991.98px) {
+    .testimonial-carousel .owl-nav {
+        width: 100%;
+        padding: 0 4px;
+    }
+    .testimonial-carousel .owl-nav .owl-prev,
+    .testimonial-carousel .owl-nav .owl-next {
+        width: 38px;
+        height: 38px;
+    }
 }
 
 .testimonial-carousel .owl-nav .owl-prev:hover,
