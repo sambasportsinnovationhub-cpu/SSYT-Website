@@ -595,6 +595,47 @@
     color: var(--primary-red);
 }
 
+/* On mobile every footer column stacks to full width, so text sized for a
+   quarter-width desktop column ends up stretched across the whole screen
+   at the same font size and with the same generous spacing - it reads as
+   oversized even though nothing actually changed. Scale it down instead of
+   just letting it reflow. */
+@media (max-width: 767.98px) {
+    .footer .container.py-5 {
+        padding-top: 2rem !important;
+        padding-bottom: 2rem !important;
+    }
+    .footer-logo {
+        max-width: 130px !important;
+    }
+    .footer p {
+        font-size: 14px;
+    }
+    .footer h5 {
+        font-size: 16px;
+        margin-bottom: 0.75rem !important;
+    }
+    .footer .btn.btn-link {
+        font-size: 14px;
+        margin-bottom: 2px;
+    }
+    .footer .btn-square {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+    .footer .btn-danger.btn-sm {
+        font-size: 13px;
+    }
+    .footer .copyright {
+        font-size: 13px;
+        padding: 16px 0;
+    }
+    .footer .copyright-tagline {
+        font-size: 12px;
+    }
+}
+
 /* text colors */
 .text-primary {
     color: var(--primary-red) !important;

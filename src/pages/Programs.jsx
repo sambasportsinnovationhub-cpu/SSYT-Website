@@ -54,7 +54,7 @@ function Programs() {
       <div className="container-xxl py-5 bg-light">
         <div className="container">
           <div className="text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
-            <h2 className="display-6 mb-3">Our Departments</h2>
+            <h2 className="display-6 mb-3">Our Programs</h2>
             <p className="mx-auto" style={{maxWidth: 600}}>Six departments carry out our day-to-day program work</p>
           </div>
           <div className="row g-4">
