@@ -77,7 +77,7 @@ function About() {
               <div className="card h-100 border-0 rounded-4 text-center text-white bg-brand-gradient-green hover-lift">
                 <div className="card-body p-4">
                   <div className="display-4 text-white-50 mb-3">01</div>
-                  <h4 className="mb-3">Inspiring Wellness</h4>
+                  <h4 className="mb-3 text-white">Inspiring Wellness</h4>
                   <p className="mb-0">Inspiring wellness and influencing behavioral transformation in Young People.</p>
                 </div>
               </div>
@@ -86,7 +86,7 @@ function About() {
               <div className="card h-100 border-0 rounded-4 text-center text-white bg-brand-gradient-green hover-lift">
                 <div className="card-body p-4">
                   <div className="display-4 text-white-50 mb-3">02</div>
-                  <h4 className="mb-3">Mitigating Vulnerabilities</h4>
+                  <h4 className="mb-3 text-white">Mitigating Vulnerabilities</h4>
                   <p className="mb-0">Mitigating Vulnerabilities of Young People, from within their localities.</p>
                 </div>
               </div>
@@ -95,7 +95,7 @@ function About() {
               <div className="card h-100 border-0 rounded-4 text-center text-white bg-brand-gradient-green hover-lift">
                 <div className="card-body p-4">
                   <div className="display-4 text-white-50 mb-3">03</div>
-                  <h4 className="mb-3">Colouring Their World</h4>
+                  <h4 className="mb-3 text-white">Colouring Their World</h4>
                   <p className="mb-0">Colouring the World of Young People.</p>
                 </div>
               </div>
