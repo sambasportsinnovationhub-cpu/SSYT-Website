@@ -60,10 +60,32 @@ centrally — don't index near-duplicate placeholder pages.
   repeated bug in the original template — check for it whenever you add or
   restructure a page.
 - `public/sitemap.xml` lists only real, indexable pages (not `noindex`
-  placeholders) — keep it in sync when routes change.
+  placeholders) — keep it in sync when routes change. Each `<url>` carries a
+  real `<lastmod>` sourced from that page's actual last content-changing
+  commit (`git log -1 --format=%cd --date=short -- src/pages/X.jsx`) — never
+  a fabricated/blanket date; Google discounts the signal once it catches a
+  site doing that.
 - `public/robots.txt` points at the sitemap; `public/llms.txt` gives LLM
   crawlers a plain-text summary of the org and key pages — update both
   when the page set changes meaningfully.
+- **Analytics (GA4, added 2026-09-21)**: `src/components/Analytics.jsx` +
+  `src/lib/analytics.js`, wired into `src/components/Layout.jsx`. Fully
+  gated on `REACT_APP_GA_MEASUREMENT_ID` (`.env`) — renders/tracks nothing
+  until that's set to a real `G-XXXXXXXXXX` ID from a GA4 property (none
+  exists yet as of this writing). GA4's own auto-pageview is turned off
+  (`send_page_view: false`); `pageview()` fires on every route change
+  instead (via `Layout.jsx`'s existing location-effect pattern), since this
+  is a client-routed SPA and GA4's auto-pageview only sees the initial load.
+- **CSP (`vercel.json`, added 2026-09-21)**: headers-only config (no
+  `builds`/`routes`, so Vercel's zero-config CRA detection still applies).
+  Covers exactly this site's actual external origins: Google Fonts,
+  Font Awesome (cdnjs), and GA4 (`googletagmanager`/`google-analytics`).
+  `'unsafe-inline'` is required in both `script-src` (the GA4 inline config
+  snippet) and `style-src` (this app's extensive `style={{}}` inline
+  styles) — don't drop it without replacing both with a nonce-based
+  approach. If Phase 8 of the portal's roadmap (ssytportal/ROADMAP-portal.md)
+  ever has this site call Supabase directly, add that project's URL to
+  `connect-src` here.
 - `public/manifest.json` and `public/index.html` must never regress to CRA
   defaults ("React App", the default blue React atom favicon/logo, a
   generic description). The favicon/`logo192.png`/`logo512.png` are cropped

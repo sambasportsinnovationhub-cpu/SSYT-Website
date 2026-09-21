@@ -4,6 +4,8 @@ import Header from "./Header";
 import Footer from "./Footer";
 import Spinner from "./Spinner";
 import BackToTop from "./BackToTop";
+import Analytics from "./Analytics";
+import { pageview } from "../lib/analytics";
 
 // One shared WOW instance for the app's lifetime. Bundling wowjs through
 // webpack breaks its MutationObserver-based live-DOM-watching (it detects
@@ -39,6 +41,15 @@ function Layout() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
+
+  // GA4 page view per route change. Deferred a tick so react-helmet-async has
+  // already flushed the new route's <Seo> title into document.title.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      pageview(location.pathname + location.search);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [location.pathname, location.search]);
 
   // Global template behavior: spinner hide, WOW animations, back-to-top visibility.
   // The navbar itself is a solid, always-visible bar styled entirely in CSS now
@@ -78,6 +89,7 @@ function Layout() {
 
   return (
     <>
+      <Analytics />
       <Spinner />
       <Header />
       <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
