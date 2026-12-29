@@ -1,8 +1,12 @@
 import { lazy } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./components/Layout";
+// Home is the one route imported directly rather than lazily: it is the
+// landing page, and a lazy chunk would make its hero photo (the LCP element)
+// wait for a second round trip after main.js. It is small (~9 KB gzipped);
+// its Owl Carousel dependency still loads on demand (src/hooks/useOwlCarousel.js).
+import Home from "./pages/Home";
 
-const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
 const StrategicPlan = lazy(() => import("./pages/StrategicPlan"));
 const Programs = lazy(() => import("./pages/Programs"));

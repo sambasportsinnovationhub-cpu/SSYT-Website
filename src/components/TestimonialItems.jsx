@@ -20,7 +20,8 @@ function TestimonialItems() {
             <span key={i} lang={part.lang}>{part.text}</span>
           ))}
         </p>
-        <h5 className="mb-1">{name}</h5>
+        {/* h3 styled as h5, so headings don't skip a level under the section h2. */}
+        <h3 className="h5 mb-1">{name}</h3>
         <span className="fst-italic">{role}</span>
       </div>
     </div>

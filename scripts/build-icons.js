@@ -1,0 +1,108 @@
+// Rebuilds the site's Font Awesome icon set: src/styles/vendor/fontawesome.css
+// and the subset fonts in public/fonts/fontawesome/.
+//
+// Run it (`npm run icons`) whenever you add or remove an icon (any `fa-*`
+// class) anywhere in src/, then rebuild. An icon not in the set renders as a
+// blank square.
+//
+// Why: the full Font Awesome 5.10.0 CSS is ~56 KB and its fonts ~165 KB, for
+// ~1,400 icons; the site uses about 80. The script keeps only the CSS rules
+// and font glyphs for icons that appear in src/. Font files get a content
+// hash in their name, so a changed icon set never collides with a copy cached
+// in a visitor's browser (vercel.json caches /fonts/ for a year).
+const fs = require("fs");
+const path = require("path");
+const crypto = require("crypto");
+const subsetFont = require("subset-font");
+
+const ROOT = path.join(__dirname, "..");
+const FA = path.join(ROOT, "node_modules", "@fortawesome", "fontawesome-free");
+const OUT_CSS = path.join(ROOT, "src", "styles", "vendor", "fontawesome.css");
+const OUT_FONTS = path.join(ROOT, "public", "fonts", "fontawesome");
+const PUBLIC_PATH = "/fonts/fontawesome";
+const FONTS = ["fa-solid-900", "fa-regular-400", "fa-brands-400"];
+
+// 1. Every fa-* token used in the app (the generated CSS itself excluded).
+const used = new Set();
+(function walk(dir) {
+  for (const f of fs.readdirSync(dir)) {
+    const p = path.join(dir, f);
+    if (fs.statSync(p).isDirectory()) walk(p);
+    else if (/\.(jsx?|css)$/.test(f) && p !== OUT_CSS) {
+      for (const m of fs.readFileSync(p, "utf8").matchAll(/\bfa-[a-z0-9-]+/g)) used.add(m[0]);
+    }
+  }
+})(path.join(ROOT, "src"));
+
+// 2. Trim the stylesheet to those icons, keeping every non-icon rule.
+const css = fs.readFileSync(path.join(FA, "css", "all.min.css"), "utf8");
+const header = (css.match(/^\/\*[\s\S]*?\*\//) || [""])[0];
+const body = css.slice(header.length);
+const rules = [];
+for (let i = 0, depth = 0, start = 0; i < body.length; i++) {
+  if (body[i] === "{") depth++;
+  else if (body[i] === "}" && --depth === 0) { rules.push(body.slice(start, i + 1)); start = i + 1; }
+}
+const codepoints = new Set();
+const kept = [];
+const fontFaces = [];
+let iconCount = 0;
+for (const rule of rules) {
+  const sel = rule.slice(0, rule.indexOf("{")).trim();
+  const decl = rule.slice(rule.indexOf("{"));
+  if (/^\.fa-[a-z0-9-]+:before(,\.fa-[a-z0-9-]+:before)*$/.test(sel)) {
+    const keep = sel.split(",").filter((s) => used.has(s.slice(1, -":before".length)));
+    if (!keep.length) continue;
+    iconCount += keep.length;
+    const cp = /content:"\\([0-9a-f]+)"/.exec(decl);
+    if (cp) codepoints.add(parseInt(cp[1], 16));
+    kept.push(keep.join(",") + decl);
+  } else if (sel === "@font-face") {
+    fontFaces.push(rule);
+    kept.push(rule); // placeholder, replaced below
+  } else {
+    kept.push(rule);
+  }
+}
+// Icon glyphs used directly from CSS (content: "\f..." with the FA font).
+for (const f of ["style.css", "theme.css"]) {
+  const s = fs.readFileSync(path.join(ROOT, "src", "styles", f), "utf8");
+  for (const m of s.matchAll(/content:\s*["']\\(f[0-9a-f]{3})["']/gi)) codepoints.add(parseInt(m[1], 16));
+}
+const unknown = [...used].filter((n) => !/^fa-(\dx|lg|xs|sm|fw|spin|pulse|border|pull-|stack|inverse|rotate|flip|ul|li)/.test(n) && !css.includes(`.${n}:before`));
+if (unknown.length) {
+  console.error("Not Font Awesome 5.10.0 icons (check the spelling):", unknown.join(", "));
+  process.exit(1);
+}
+
+(async () => {
+  // 3. Subset each font to those code points and give it a content hash.
+  fs.mkdirSync(OUT_FONTS, { recursive: true });
+  for (const f of fs.readdirSync(OUT_FONTS)) fs.unlinkSync(path.join(OUT_FONTS, f));
+  const text = String.fromCodePoint(...codepoints);
+  const files = {};
+  for (const name of FONTS) {
+    const src = fs.readFileSync(path.join(FA, "webfonts", `${name}.woff2`));
+    const out = await subsetFont(src, text, { targetFormat: "woff2" });
+    const hash = crypto.createHash("sha256").update(out).digest("hex").slice(0, 8);
+    files[name] = `${name}.${hash}.woff2`;
+    fs.writeFileSync(path.join(OUT_FONTS, files[name]), out);
+    console.log(`${files[name]}: ${(src.length / 1024).toFixed(1)} KB -> ${(out.length / 1024).toFixed(1)} KB`);
+  }
+
+  // 4. Point @font-face at the subsets; woff2 only (every supported browser
+  // has it) and font-display: swap so text never waits on the icon font.
+  // webpackIgnore stops css-loader resolving the /fonts/... URL as a module.
+  const out = kept.map((rule) => {
+    if (!rule.startsWith("@font-face")) return rule;
+    const name = /webfonts\/(fa-[a-z]+-\d+)\.eot/.exec(rule)[1];
+    const decl = rule.slice(rule.indexOf("{") + 1, -1)
+      .split(";").filter((d) => d && !/^\s*(src|font-display)\s*:/.test(d)).join(";");
+    return `@font-face{${decl};src:/* webpackIgnore: true */ url(${PUBLIC_PATH}/${files[name]}) format("woff2");font-display:swap}`;
+  });
+  fs.writeFileSync(
+    OUT_CSS,
+    `${header}\n/* GENERATED by scripts/build-icons.js (npm run icons). Do not edit by hand.\n   Font Awesome 5.10.0 trimmed to the ${iconCount} icons used in src/. */\n${out.join("")}\n`
+  );
+  console.log(`${iconCount} icons, ${codepoints.size} glyphs -> ${path.relative(ROOT, OUT_CSS)}`);
+})().catch((e) => { console.error(e); process.exit(1); });

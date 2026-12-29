@@ -29,7 +29,7 @@ function Footer() {
         <div className="container py-5">
           <div className="row g-4 g-lg-5">
             <div className="col-lg-4 col-md-6">
-              <img loading="lazy" src="/img/sambasports-logo.jpg" alt="SambaSports Youth Trust" className="img-fluid mb-4 footer-logo" width={220} height={73} style={{ maxWidth: "190px", height: "auto", aspectRatio: "500 / 165" }} />
+              <img loading="lazy" src="/img/sambasports-logo.webp" srcSet="/img/sambasports-logo-200.webp 200w, /img/sambasports-logo-380.webp 380w, /img/sambasports-logo.webp 500w" sizes="(max-width: 767.98px) 130px, 190px" alt="SambaSports Youth Trust" className="img-fluid mb-4 footer-logo" width={220} height={73} style={{ maxWidth: "190px", height: "auto", aspectRatio: "500 / 165" }} />
               <p>We are a youth-focused trust using sports to empower, educate, and uplift communities across Kenya.</p>
               <p className="mb-2"><i className="fa fa-map-marker-alt me-3"></i>Kombani, Kwale, Kenya</p>
               <p className="mb-2"><i className="fa fa-phone-alt me-3"></i>+254 793 834 390</p>

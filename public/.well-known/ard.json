@@ -1,0 +1,24 @@
+{
+  "specVersion": "1.0",
+  "entries": [
+    {
+      "identifier": "urn:air:sambasportsyouth.org:site:llms-txt",
+      "displayName": "SambaSports Youth Trust: site guide for AI agents",
+      "type": "text/plain",
+      "url": "https://www.sambasportsyouth.org/llms.txt",
+      "description": "Plain-text summary of SambaSports Youth Trust, a youth-focused non-profit in Kwale County, Kenya, that uses Sports for Development (S4D), with links to its key pages: about, strategic plan, programs, services, events, blog, partners, get involved and contact. The site offers no API or agent tools.",
+      "representativeQueries": [
+        "What does SambaSports Youth Trust do in Kwale County?",
+        "How can I volunteer with or support SambaSports Youth Trust?",
+        "What are the objectives of the SambaSports Strategic Plan 2024-2028?"
+      ],
+      "tags": [
+        "non-profit",
+        "youth",
+        "sports for development",
+        "Kenya",
+        "Kwale County"
+      ]
+    }
+  ]
+}

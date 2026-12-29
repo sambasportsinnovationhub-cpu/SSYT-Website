@@ -1,4 +1,15 @@
 import './vendor';
+// Site-wide CSS, in the cascade order the old <link> tags in index.html had.
+// Bundled here so the build ships one minified, content-hashed stylesheet
+// instead of seven render-blocking requests (two of them to other servers).
+// See CLAUDE.md, "Performance".
+import './styles/fonts.css';
+import './styles/vendor/fontawesome.css';
+import './styles/vendor/animate.min.css';
+import './styles/vendor/owl.carousel.min.css';
+import './styles/bootstrap.min.css';
+import './styles/style.css';
+import './styles/theme.css';
 import ReactDOM from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async';
 import './index.css';

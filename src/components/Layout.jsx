@@ -99,7 +99,10 @@ function Layout() {
           header and footer up if a page crashes or its chunk fails to download;
           keyed on the path so moving to another page clears it. The loading
           fallback holds the page height and only shows a spinner if a chunk
-          takes longer than a moment, so fast navigations don't flicker. */}
+          takes longer than a moment, so fast navigations don't flicker.
+          <main> marks the page's own content for screen readers and
+          "skip to content" tools; the header and footer stay outside it. */}
+      <main id="main-content">
       <RouteErrorBoundary key={location.pathname}>
         <Suspense
           fallback={
@@ -114,6 +117,7 @@ function Layout() {
           </RouteWowSync>
         </Suspense>
       </RouteErrorBoundary>
+      </main>
       <Footer />
       <BackToTop />
     </>

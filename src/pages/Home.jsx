@@ -5,6 +5,7 @@ import Seo from "../components/Seo";
 import { ORGANIZATION, WEBSITE } from "../lib/structuredData";
 import TestimonialItems from "../components/TestimonialItems";
 import LeadershipGrid from "../components/LeadershipGrid";
+import { avatarSrcSet } from "../components/TeamMemberCard";
 import PartnerBadge from "../components/PartnerBadge";
 import { PARTNER_COUNT, SLIDER_PARTNERS } from "../data/partners";
 import { TEAM } from "../data/team";
@@ -66,7 +67,7 @@ function Home() {
         <div id="header-carousel" ref={headerCarouselRef} className="carousel slide" data-bs-ride="carousel">
           <div className="carousel-inner">
             <div className="carousel-item active">
-              <img className="w-100" src="/img/hero-care-deeply-protect-every-child.jpg" width="1280" height="800" style={{ objectPosition: 'center 40%' }} alt="Smiling boy in a SambaSports jersey carrying a 'Care Deeply, Protect Every Child' placard, leading a line of young players" />
+              <img className="w-100" fetchPriority="high" src="/img/hero-care-deeply-protect-every-child.webp" width="1280" height="800" style={{ objectPosition: 'center 40%' }} alt="Smiling boy in a SambaSports jersey carrying a 'Care Deeply, Protect Every Child' placard, leading a line of young players" />
               <div className="carousel-caption">
                 <div className="container">
                   <div className="row justify-content-center">
@@ -74,7 +75,7 @@ function Home() {
                       <h1 className="display-4 text-white mb-3 animated slideInDown">Coloring The World Of Young People</h1>
                       <p className="fs-5 text-white-50 mb-5 animated slideInDown">We help young people discover their potential through sports and community development.</p>
                       <Link className="hero-cta animated slideInDown" to="/about">
-                        <span>Learn More</span>
+                        <span>Learn More<span className="visually-hidden"> about SambaSports Youth Trust</span></span>
                         <span className="hero-cta-badge" aria-hidden="true">
                           <i className="fa fa-arrow-right" />
                           <i className="fa fa-arrow-right" />
@@ -86,7 +87,7 @@ function Home() {
               </div>
             </div>
             <div className="carousel-item">
-              <img loading="lazy" className="w-100" src="/img/hero-mr-ms-samba-leadership-team.jpg" width="1920" height="1009" style={{ objectPosition: 'center 20%' }} alt="Young leaders and SambaSports team members in Mr & Ms Samba 2026 T-shirts, standing behind a meeting table with Kenyan flags" />
+              <img loading="lazy" className="w-100" src="/img/hero-mr-ms-samba-leadership-team.webp" width="1920" height="1009" style={{ objectPosition: 'center 20%' }} alt="Young leaders and SambaSports team members in Mr & Ms Samba 2026 T-shirts, standing behind a meeting table with Kenyan flags" />
               <div className="carousel-caption">
                 <div className="container">
                   <div className="row justify-content-center">
@@ -94,7 +95,7 @@ function Home() {
                       <h2 className="display-4 text-white mb-3 animated slideInDown">Agency For Change</h2>
                       <p className="fs-5 text-white-50 mb-5 animated slideInDown">Together we can create lasting change for young people.</p>
                       <Link className="hero-cta animated slideInDown" to="/about">
-                        <span>Learn More</span>
+                        <span>Learn More<span className="visually-hidden"> about SambaSports Youth Trust</span></span>
                         <span className="hero-cta-badge" aria-hidden="true">
                           <i className="fa fa-arrow-right" />
                           <i className="fa fa-arrow-right" />
@@ -124,9 +125,9 @@ function Home() {
             <div className="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
               <div className="image-stack position-relative">
                 {/* Portrait photo in a wide, fixed-height frame: anchor the crop at the top so faces aren't cut off. */}
-                <img loading="lazy" className="main-image img-fluid w-100" src="/img/sdgs-mini-olympics-young-goalkeeper.jpg" alt="A SambaSports Youth Trust team member with a young goalkeeper at the SDGs Mini Olympics" width={800} height={916} style={{objectFit: 'cover', objectPosition: 'center top'}} />
+                <img loading="lazy" className="main-image img-fluid w-100" src="/img/sdgs-mini-olympics-young-goalkeeper.webp" srcSet="/img/sdgs-mini-olympics-young-goalkeeper-560.webp 560w, /img/sdgs-mini-olympics-young-goalkeeper.webp 800w" sizes="(min-width: 1200px) 540px, (min-width: 992px) 460px, (min-width: 768px) 700px, calc(100vw - 32px)" alt="A SambaSports Youth Trust team member with a young goalkeeper at the SDGs Mini Olympics" width={800} height={916} style={{objectFit: 'cover', objectPosition: 'center top'}} />
                 <div className="position-absolute top-0 end-0 floating-image-wrap">
-                  <img loading="lazy" className="floating-image" src="/img/mohamed-mwachausa-award.jpg" alt="Mohamed Mwachausa, Co-Founder and Executive Director, holding an award" width={400} height={402} style={{objectFit: 'cover'}} />
+                  <img loading="lazy" className="floating-image" src="/img/mohamed-mwachausa-award.webp" srcSet="/img/mohamed-mwachausa-award-200.webp 200w, /img/mohamed-mwachausa-award.webp 400w" sizes="180px" alt="Mohamed Mwachausa, Co-Founder and Executive Director, holding an award" width={400} height={402} style={{objectFit: 'cover'}} />
                 </div>
               </div>
             </div>
@@ -142,7 +143,7 @@ function Home() {
                 <p className="about-description">SambaSports Youth Trust uses sports to empower youth, promote education, and build healthier communities in Kwale County and beyond. Through innovative programs and dedicated partnerships, we create lasting change for thousands of young people.</p>
                 <div className="about-buttons">
                   <Link className="btn btn-outline-danger py-2 px-4" to="/about">
-                    Learn More
+                    Learn More<span className="visually-hidden"> about who we are</span>
                     <i className="fa fa-arrow-right ms-2" />
                   </Link>
                   <Link className="btn btn-outline-danger py-2 px-4" to="/contact">
@@ -170,7 +171,7 @@ function Home() {
             <Link className="team-cta d-inline-flex align-items-center rounded-pill bg-white shadow-sm hover-lift text-start" to="/team">
               <span className="team-cta-faces d-flex" aria-hidden="true">
                 {TEAM.slice(0, 4).map((m) => (
-                  <img key={m.img} loading="lazy" src={`/img/${m.img}`} alt="" width={40} height={40} className="rounded-circle" />
+                  <img key={m.img} loading="lazy" src={`/img/${m.img}`} srcSet={avatarSrcSet(m.img)} sizes="40px" alt="" width={40} height={40} className="rounded-circle" />
                 ))}
                 <span className="team-cta-more rounded-circle d-inline-flex align-items-center justify-content-center">+{TEAM.length - 4}</span>
               </span>

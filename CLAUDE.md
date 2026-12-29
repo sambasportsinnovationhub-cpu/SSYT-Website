@@ -8,15 +8,15 @@ again.
 ## Brand & design
 
 - **Colors**: red is the dominant brand color (`--primary-red: #E63946`,
-  `--primary-red-dark: #C1121F` in `public/css/style.css`), paired with cream
+  `--primary-red-dark: #C1121F` in `src/styles/style.css`), paired with cream
   (`--cream`, `--cream-deep`) and shades of white as the neutral/background
   palette. The former dark-green scheme is gone; the "dark surface" anchor
   color (navbar, footer, page-header overlays, dark gradient cards) is now a
   deep wine (`--dark-surface: #2A0E12`). Bootstrap's own `--bs-danger` /
-  `.text-danger` / `.btn-danger` etc. are patched in `public/css/bootstrap.min.css`
+  `.text-danger` / `.btn-danger` etc. are patched in `src/styles/bootstrap.min.css`
   to match `--primary-red` exactly — don't reintroduce Bootstrap's stock
   `#dc3545` red anywhere, and don't reintroduce green as a dominant surface
-  color. `public/css/theme.css` documents the small set of custom classes
+  color. `src/styles/theme.css` documents the small set of custom classes
   that exist only because Bootstrap 5.0.0 can't express them (see below).
 - **No individualization**: the site represents the organization, not any
   one person. Don't add "Designed by [name]" credits or similar.
@@ -40,6 +40,9 @@ again.
   Events, Blog, Contact (`src/components/Header.jsx`; Blog added
   2026-12-28 at the user's request). Don't reintroduce megamenu-style
   dropdowns there.
+- On phones the menu closes as soon as any link in the navbar is tapped,
+  including the logo and the page already open (`closeMobileMenu` in
+  `Header.jsx`, added 2026-12-29 at the user's request). Keep it.
 - Department pages, project pages, Team, Testimonial, and Partners have no
   nav-bar presence by design. They're reachable via `src/components/Footer.jsx`
   (Explore / Our Projects columns) and via `/programs`
@@ -77,11 +80,15 @@ again.
   `LeadershipGrid` renders the leadership layout. The Home "Leadership
   Structure" section and `/team` (`src/pages/Team.jsx`) both use them. The
   Patron always sits on her own centred row above the executive team.
-- **Colours**: leadership roles and avatar rings are **red** (`text-danger`).
+- **Colours**: leadership roles and avatar rings are **red**. The role text
+  uses `.text-brand-red` (the darker `--primary-red-dark`), because
+  `text-danger` red on white fails the 4.5:1 contrast minimum.
   Wider-team roles and rings are **gold**. That's `--brand-gold: #A16207`,
   with `.text-brand-gold` and `.team-avatar-gold` in `theme.css`. It was
   picked to pair with red/wine/cream at 4.9:1 contrast on white, so don't
-  lighten it. Names use the same styling in both groups: uppercase, `<h5>`.
+  lighten it. Names use the same styling in both groups: uppercase,
+  `<h3 className="h5">`. It looks like an h5 but keeps the heading order
+  correct under the section's h2.
 - **No social-media icons** (Facebook/Twitter/Instagram) on any person card.
   They were removed on purpose.
 - Home has a "Meet the Full Team" pill button (`.team-cta` in `theme.css`)
@@ -224,7 +231,8 @@ again.
   - the Booking form sends nothing, and Donate shows bank details only;
   - there are no online payments;
   - GA4 runs only if enabled;
-  - fonts and icons come from Google Fonts and cdnjs.
+  - fonts and icons are self-hosted, with no third-party font services
+    (since 2026-12-29).
 - It is the **single** set of terms for the organization (merged 2026-12-29).
   It already includes every clause of the old site's terms at
   sambasports.org/terms-and-conditions: continued use means you accept, and the terms work together with the privacy sections;
@@ -421,8 +429,16 @@ centrally — don't index near-duplicate placeholder pages.
   is a client-routed SPA and GA4's auto-pageview only sees the initial load.
 - **CSP (`vercel.json`, added 2026-09-21)**: headers-only config (no
   `builds`/`routes`, so Vercel's zero-config CRA detection still applies).
-  Covers exactly this site's actual external origins: Google Fonts,
-  Font Awesome (cdnjs), and GA4 (`googletagmanager`/`google-analytics`).
+  Covers exactly this site's actual external origins: GA4
+  (`googletagmanager`/`google-analytics`), YouTube (nocookie) and the
+  Google Maps embed. Fonts and icons are self-hosted, so `style-src` and
+  `font-src` are `'self'` only. Don't add a CDN stylesheet or font back.
+  It also sets `Cache-Control`:
+  - `/static/` and `/fonts/`: one year, immutable (their file names are
+    versioned or hashed);
+  - `/img/` and the Strategic Plan page images: 7 days. **When you replace
+    an image, give it a new file name**, or some visitors will see the old
+    one for up to a week.
   `'unsafe-inline'` is required in both `script-src` (the GA4 inline config
   snippet) and `style-src` (this app's extensive `style={{}}` inline
   styles) — don't drop it without replacing both with a nonce-based
@@ -497,7 +513,67 @@ problems that were fixed on purpose:
   call `new window.WOW().init()` anywhere else.
 - Routes are code-split with `React.lazy` in `src/App.js`. Add new routes
   the same way (`const X = lazy(() => import(...))`), not as static
-  imports.
+  imports. **Exception: Home** is imported directly (2026-12-29). It's the
+  landing page, and a lazy chunk added a second round trip before the hero
+  (the LCP element) could render. Owl Carousel loads on demand inside
+  `useOwlCarousel`, so it stays out of the main bundle.
+- **Page speed pass (2026-12-29, from a PageSpeed report the user supplied)**:
+  - **CSS is bundled.** Every stylesheet is in `src/styles/` and imported
+    from `src/index.js`, in cascade order: `fonts.css`,
+    `vendor/fontawesome.css`, `vendor/animate.min.css`,
+    `vendor/owl.carousel.min.css`, `bootstrap.min.css`, `style.css`,
+    `theme.css`. The build ships one minified, hashed stylesheet. Don't add
+    `<link rel="stylesheet">` tags to `index.html`.
+  - **CSS is inlined.** `npm run build` is `react-scripts build && node
+    scripts/inline-css.js`. The second step swaps the CSS `<link>` in
+    `build/index.html` for an inline `<style>`, so there's no
+    render-blocking CSS request. It needs `style-src 'unsafe-inline'`, which
+    the CSP already allows. Keep the build script as it is; Vercel runs it.
+  - css-loader would treat a root-relative `url(/...)` in those files as a
+    module and fail the build. Write `/* webpackIgnore: true */ url(/...)` for
+    files in `public/`, as `fonts.css` does.
+  - **Fonts are self-hosted.** Inter (v21) and Saira (v23) are variable latin
+    and latin-ext woff2 files in `public/fonts/`, with `font-display: swap`.
+    `index.html` preloads the two latin files. If you change a font
+    version, rename the files and update both `fonts.css` and the preloads.
+  - **Icons are trimmed and subset.** `src/styles/vendor/fontawesome.css`
+    and `public/fonts/fontawesome/*.woff2` are **generated** by `npm run
+    icons` (`scripts/build-icons.js`, from the pinned
+    `@fortawesome/fontawesome-free@5.10.0` devDependency). They hold only the
+    icons used in `src/`. **After adding or removing an `fa-*` icon, run
+    `npm run icons`**, or the new icon renders blank. The script stops with
+    an error if a name isn't a real FA 5.10 icon.
+  - **Hero (LCP) image.** It's `hero-care-deeply-protect-every-child.webp`
+    with `fetchPriority="high"`, preloaded on `/` only by the inline
+    script in `index.html`. If you change the first hero slide, change that
+    URL too.
+  - **Images are WebP** where it saves weight: logo, heroes and the Who We
+    Are photos. Those also carry `srcSet`/`sizes` with smaller copies
+    (`-200`, `-380`, `-560` suffixes).
+  - **Avatars have two sizes.** Every person photo has a 128px copy,
+    `<name>-128.jpg`, next to the 256px original. `avatarSrcSet()` in
+    `TeamMemberCard.jsx` builds the srcset. **When you add a person, make the
+    -128 copy too.** The old JPEGs stay in `public/img/` because other places
+    (`og-image`, structured data) may still point at them.
+  - The page content sits in `<main id="main-content">` (`Layout.jsx`).
+  - `/.well-known/ard.json` is an Agentic Resource Discovery manifest for
+    Lighthouse's Agentic Browsing check. It lists only `llms.txt`; the site
+    has no API or agent tools, so don't list any. Its one "Low" note (the
+    `text/plain` type isn't an agent type) is expected.
+  - Lighthouse may still flag heading order on Home. WOW.js hides the
+    section h2 until you scroll, so the audit sees h1 → h3. Real visitors
+    see the correct order.
+  - Outline buttons (`.btn-outline-danger`) use `--primary-red-dark` for
+    text and border, to pass contrast. So do the section "eyebrow" pills
+    (`rounded-pill bg-secondary text-danger`), via a rule in `theme.css`.
+  - Testimonial names are `<h3 className="h5">`. The `style.css` rules
+    target `.testimonial-text h3`.
+  - `useOwlCarousel` builds Owl's arrows as plain buttons
+    (`navElement`), not `role="presentation"`. It also gives any arrow
+    without text an aria-label.
+  - **Not done yet (awaiting the user's decision):** the body text grey
+    (`#787878`, 4.4:1 on white) is just under the WCAG AA 4.5:1 minimum. It
+    causes most of the remaining contrast warnings on inner pages.
 - Images are compressed and given explicit dimensions (`width`/`height` or
   `aspectRatio` in `style`) to avoid layout shift — do this for any new
   image you add, using `sips`/Pillow to resize/compress before committing.
@@ -518,13 +594,22 @@ problems that were fixed on purpose:
   top'`. The corner badge is resized at <576px and at 992-1199px
   (`style.css`) so it doesn't cover the goalkeeper's face. If you swap either
   photo, re-check the section at 360, 576, 768, 1024 and 1366px.
-- `public/css/bootstrap.min.css` is PurgeCSS'd against actual usage. If you
+- `src/styles/bootstrap.min.css` is PurgeCSS'd against actual usage. If you
   introduce a new Bootstrap class that isn't already used anywhere in
   `src/`, it may get purged out — re-run PurgeCSS (see git history /
   `recolor.py`-style scripts in past sessions for the config) after adding
   genuinely new Bootstrap classes, or check the class actually renders.
 
 ## Responsiveness
+
+- **Phone type scale** (added 2026-12-29): the user found phone text too big
+  and named ilri.org's phone sizes as the model. **Desktop sizes were
+  approved, so don't change them.** The overrides are one
+  `@media (max-width: 767.98px)` block at the end of `theme.css`, covering
+  `display-*`, `.about-title`/`.section-title`, h4/h5, `fs-4`/`fs-5` and a
+  few custom titles. That gives page titles of about 28px, section headings
+  about 24-26px, intro text 17px and body text 16px. Put any new phone-only
+  size there, and keep it out of desktop rules.
 
 - No horizontal overflow at any breakpoint (checked at 360/576/768/1024px)
   — verify this whenever you touch layout, especially anything with a

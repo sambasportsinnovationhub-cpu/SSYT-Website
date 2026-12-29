@@ -13,26 +13,26 @@
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
 
-    <!-- Google Web Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Saira:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- All site CSS (fonts, icons, Bootstrap, style.css, theme.css) is
+         imported in src/index.js and bundled into one hashed stylesheet, so
+         there are no separate render-blocking <link>s here. The fonts are
+         self-hosted (public/fonts); the two latin files are preloaded so text
+         renders in the brand fonts without waiting for the CSS to be parsed. -->
+    <link rel="preload" href="%PUBLIC_URL%/fonts/inter-v21-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="%PUBLIC_URL%/fonts/saira-v23-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <!-- Icon Font Stylesheet -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-
-    <!-- Libraries Stylesheet -->
-    <link href="%PUBLIC_URL%/lib/animate/animate.min.css" rel="stylesheet">
-    <link href="%PUBLIC_URL%/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
-
-    <!-- Customized Bootstrap Stylesheet -->
-    <link href="%PUBLIC_URL%/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Template Stylesheet -->
-    <link href="%PUBLIC_URL%/css/style.css" rel="stylesheet">
-
-    <!-- Brand theme additions on top of Bootstrap (see theme.css for what and why) -->
-    <link href="%PUBLIC_URL%/css/theme.css" rel="stylesheet">
+    <!-- The Home hero photo is the largest thing on the first screen (the
+         LCP element). React only renders it after the JS bundle runs, so ask
+         for it now, on the Home page only, at high priority. Keep the URLs in
+         step with the first hero slide in src/pages/Home.jsx. -->
+    <script>
+      if (location.pathname === "/") {
+        var l = document.createElement("link");
+        l.rel = "preload"; l.as = "image"; l.setAttribute("fetchpriority", "high");
+        l.href = "/img/hero-care-deeply-protect-every-child.webp";
+        document.head.appendChild(l);
+      }
+    </script>
 
     <title>SambaSports Youth Trust</title>
   </head>

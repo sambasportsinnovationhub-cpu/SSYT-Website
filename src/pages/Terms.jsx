@@ -183,10 +183,10 @@ function Terms() {
                   into it is sent to us or stored.
                 </li>
                 <li>
-                  <strong>Technical information.</strong> Like most websites, our hosting provider and the
-                  services that deliver our fonts and icons (Google Fonts and the Cloudflare cdnjs service)
-                  automatically receive basic technical details such as your IP address and browser type. They
-                  need these to deliver the pages to you.
+                  <strong>Technical information.</strong> Like most websites, our hosting provider
+                  automatically receives basic technical details such as your IP address and browser type. It
+                  needs these to deliver the pages to you. Our fonts and icons are served from this website
+                  itself, not from outside font services.
                 </li>
                 <li>
                   <strong>Videos and maps.</strong> Some pages show videos from our YouTube channel. A video
