@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import BankDetails from "../components/BankDetails";
 
 const DEPARTMENTS = [
   { to: "/departments/sports", icon: "fa-futbol", title: "Sports", text: "Youth sports development, tournaments, and talent identification across football, athletics, and basketball." },
@@ -103,15 +104,16 @@ function Programs() {
             <div className="col-lg-8 text-center wow fadeInUp" data-wow-delay="0.1s">
               <div className="rounded-4 p-5 bg-brand-gradient-green">
                 <h2 className="mb-3 text-white">Want to Get Involved?</h2>
-                <p className="mb-4 text-white-50">Reach out to learn how you can participate, volunteer, or support our programs.</p>
+                <p className="mb-4 text-white-50">Volunteer, mentor, partner with us, join a program or support our work. Choose the way that suits you.</p>
                 <div className="d-flex justify-content-center gap-3 flex-wrap">
-                  <Link className="btn btn-danger rounded-pill px-4 py-2" to="/contact">
-                    <i className="fas fa-envelope me-2" /> Contact Us
+                  <Link className="btn btn-danger rounded-pill px-4 py-2" to="/get-involved">
+                    <i className="fas fa-hands-helping me-2" /> Get Involved
                   </Link>
                   <Link className="btn btn-outline-light rounded-pill px-4 py-2" to="/donate">
                     <i className="fas fa-hand-holding-heart me-2" /> Support Our Work
                   </Link>
                 </div>
+                <BankDetails compact className="mt-4" />
               </div>
             </div>
           </div>

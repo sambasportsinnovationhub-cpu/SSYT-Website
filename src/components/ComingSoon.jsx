@@ -7,12 +7,18 @@ import Seo from "./Seo";
 // unconditionally since every page using this component renders the same
 // thin "coming soon" body text - indexing several near-duplicate pages would
 // hurt search results, not help them.
-function ComingSoon({ title, parentLabel }) {
+//
+// `message`, `description` and `path` are optional overrides for the rare
+// placeholder that isn't a "content page about our X work" - e.g. the
+// /booking/coming-soon screen the Book button lands on. Pages that don't
+// pass them keep the original default copy.
+function ComingSoon({ title, parentLabel, message, description, path }) {
   return (
     <div>
       <Seo
         title={title}
-        description={`${title} at SambaSports Youth Trust - more detail on this page is coming soon. Get in touch to learn more about our ${title} work in Kwale County, Kenya.`}
+        description={description || `${title} at SambaSports Youth Trust - more detail on this page is coming soon. Get in touch to learn more about our ${title} work in Kwale County, Kenya.`}
+        path={path}
         noindex
       />
       <div className="container-fluid page-header mb-5 wow fadeIn" data-wow-delay="0.1s">
@@ -34,7 +40,7 @@ function ComingSoon({ title, parentLabel }) {
             <div className="col-lg-6">
               <i className="fas fa-hourglass-half display-1 text-danger"></i>
               <h2 className="mb-4">Content Coming Soon</h2>
-              <p className="mb-4">We're still putting this page together. Check back soon, or get in touch if you'd like to know more about our {title} work.</p>
+              <p className="mb-4">{message || `We're still putting this page together. Check back soon, or get in touch if you'd like to know more about our ${title} work.`}</p>
               <Link className="btn btn-outline-danger py-2 px-3" to="/contact">
                 Contact Us
                 <div className="d-inline-flex btn-sm-square bg-danger text-white rounded-circle ms-2">

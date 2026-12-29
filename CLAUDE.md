@@ -37,15 +37,358 @@ again.
 ## Navigation
 
 - The header nav is flat, no dropdowns: Home, About, Programs, Services,
-  Events, Contact (`src/components/Header.jsx`). Don't reintroduce
-  megamenu-style dropdowns there.
+  Events, Blog, Contact (`src/components/Header.jsx`; Blog added
+  2026-12-28 at the user's request). Don't reintroduce megamenu-style
+  dropdowns there.
 - Department pages, project pages, Team, Testimonial, and Partners have no
   nav-bar presence by design. They're reachable via `src/components/Footer.jsx`
-  (Quick Links / Departments / Our Projects columns) and via `/programs`
+  (Explore / Our Projects columns) and via `/programs`
   (`src/pages/Programs.jsx`), which is a real hub page linking to all of
   them. If you add a new department/project/page route, add it to the
   Footer's link lists and, if appropriate, to Programs.jsx — don't let a
   route become orphaned (unreachable from any in-app link).
+- **All six department pages and all five project pages are `ComingSoon`
+  placeholders** (since 2026-12-29). The user had the Sports, Media and Digital
+  Innovation content removed, because the real details are still to come from
+  the organisation's admin. They're noindex and kept out of `sitemap.xml` and
+  `llms.txt`. When the admin supplies a page's content, build it from that
+  alone, then add the route back to the sitemap and `llms.txt`. The
+  Programs hub cards still link to every one of them.
+- Footer layout (updated 2026-12-23): three columns. The first is the
+  org/contact column. The second is **Explore**, ending with Our Partners
+  then Contact Us. The third is **Our Projects**. The former "Get Involved"
+  column, with its Donate link and "Support Us" button, was removed on
+  purpose. Don't add it back, and don't put Donate or Support Us links in
+  the footer. `/donate` stays reachable from the About, Events and Programs
+  pages, so keep at least one of those links if you edit those pages.
+- The footer copyright bar carries a **Terms & Conditions** link to `/terms`
+  (added 2026-12-25). The footer is shared, so this puts it on every page.
+  Keep it there.
+
+## Leadership & team (updated 2026-12-23)
+
+- **One data source**: `src/data/team.js` holds two arrays.
+  - `LEADERSHIP`: Anastasia Musili (Patron), Mohamed Mwachausa Hsc, Khakim
+    Mwatondo, Omar Mwandaro, Cephas Juma.
+  - `TEAM`: ten people, in a set order.
+
+  Array order is display order. Edit people there, never inline in a page.
+- **Shared components**: `TeamMemberCard` renders each card and
+  `LeadershipGrid` renders the leadership layout. The Home "Leadership
+  Structure" section and `/team` (`src/pages/Team.jsx`) both use them. The
+  Patron always sits on her own centred row above the executive team.
+- **Colours**: leadership roles and avatar rings are **red** (`text-danger`).
+  Wider-team roles and rings are **gold**. That's `--brand-gold: #A16207`,
+  with `.text-brand-gold` and `.team-avatar-gold` in `theme.css`. It was
+  picked to pair with red/wine/cream at 4.9:1 contrast on white, so don't
+  lighten it. Names use the same styling in both groups: uppercase, `<h5>`.
+- **No social-media icons** (Facebook/Twitter/Instagram) on any person card.
+  They were removed on purpose.
+- Home has a "Meet the Full Team" pill button (`.team-cta` in `theme.css`)
+  under the leadership cards. It links to `/team` and shows the first four
+  `TEAM` faces plus a "+N" count. Both come from `TEAM`, so they update
+  automatically. At ≤400px it shows two faces and hides the count, so the
+  count is never wrong.
+- Person photos are face-centred 256×256 square crops named
+  `public/img/team-<name>.jpg`, made from the originals in `public/img1/TEAM/`.
+  For a new person, crop the same way and check the round avatar before
+  committing. Ali Mabavu's avatar is cropped from `public/img1/TEAM/Mabavu.jpg` (changed
+  2026-12-29, replacing the crop from `Ali Mabavu.jpg`). Exceptions: Khakim's and Omar's photos are still the older
+  `khakim mwatondo.jpg` and `omar mwandaro.jpg`.
+
+## Services & booking (updated 2026-12-23)
+
+- `/service` (`src/pages/Service.jsx`) offers exactly **two** services:
+  **Samba Sound** and **Event Documentation**. Events Hire & Catering was
+  removed on purpose, so don't bring it back. The two cards are deliberately
+  identical in layout, with **no logo/image in either card** (the Samba
+  Sound card logo was removed so it matches Event Documentation). The Samba
+  Sound logo above the section heading is still there.
+- "Book Now" on each card (the wine-and-gold `.book-cta` pill in `theme.css`,
+  pinned to the bottom of the card) goes to `/booking?service=samba-sound` or
+  `/booking?service=event-documentation`, **not** `/contact`. The
+  `?service=` value pre-selects that service on the booking page. If you add
+  a service, add it to both `Service.jsx` and the `SERVICES` list in
+  `src/pages/Booking.jsx`, using the same `id`.
+- `/booking` (`src/pages/Booking.jsx`) is **front end only**. The form isn't
+  connected to anything yet. Its "Book" button goes to `/booking/coming-soon`
+  (`src/pages/BookingComingSoon.jsx`, which uses `ComingSoon` with its
+  optional `message`/`description`/`path` props). That page says plainly that
+  no request was sent. Never make the form look like it submitted when it
+  didn't.
+- Both booking routes are `noindex` and not in `sitemap.xml` until the booking
+  flow works. `/booking` is linked from the Footer's Explore list.
+- Next steps (validation, backend, confirmation page, availability) are in
+  `ROADMAP-booking.md`. It has a checklist for when submission goes live:
+  remove `noindex`, add to the sitemap and `llms.txt`, drop the "launching soon"
+  notice, and delete the coming-soon route.
+
+## Strategic Plan 2024-2028 (added 2026-12-24)
+
+- **Source**: `public/img1/Strategic Plan/Strategic Plan, on type setting.pdf`
+  (41 pages). All website copy about the plan is in `src/data/strategicPlan.js`.
+  That covers the goal, the five objectives (with outcomes, actions, SDGs and
+  the page each starts on), the program-model approaches, and the reader's
+  contents list. Keep it faithful to the document. Don't add figures or
+  claims it doesn't contain.
+- **About page**: `src/components/StrategicPlanSection.jsx` replaced the old
+  "Strategic Focus" cards. It has:
+  - a goal banner;
+  - an accessible tabs explorer for the five objectives (`role="tab"`, arrow keys, Home and End);
+  - the "How We Will Deliver It" approaches;
+  - a "Read the Full Strategic Plan" card.
+  The plan's budget figures are deliberately **not** summarized on the site.
+- **About "Impact" counters**: the organization supplied these figures on
+  2026-12-24. They are the current official numbers and override the plan's
+  2024 totals:
+  - 93,000+ youth reached
+  - 67,000+ children reached
+  - 25,000+ parents/guardians reached
+  - 115 partner schools (no "+", per the organization, 2026-12-28)
+  - 5 active projects (no "+")
+  - 70+ main partners
+  - 12+ global partners
+
+  They're in the array in `src/pages/About.jsx`. Each number counts up via
+  `src/components/CountUp.jsx`, which shows the real value whenever the
+  animation can't run. Nothing animated the old `.counter` spans, so the
+  live site showed "0+".
+- **Reader** (`/strategic-plan`, `src/pages/StrategicPlan.jsx`): read-only,
+  no download option. The plan is shown as page images
+  (`public/strategic-plan/page-01.jpg` … `page-41.jpg`, 1100×1424 JPEG,
+  lazy-loaded), **not** as an embedded PDF. A PDF iframe shows a download
+  button, and Android Chrome downloads PDFs instead of displaying them.
+  - Right-click, dragging and iOS long-press saving are switched off as a light deterrent. Saving a screenshot can't be prevented.
+  - Never copy the PDF itself into a served folder.
+  - `?page=N` opens the reader at page N; the objective links on About use this.
+  - If the document is revised, re-render every page: pdf.js in a browser canvas via Playwright, 1100px wide, JPEG quality 0.72. Then update `PLAN_PAGE_COUNT`, the contents page numbers and each objective's `page`.
+- `src/components/Layout.jsx` scrolls to the top with `behavior: "instant"`
+  on route change. Bootstrap's `html { scroll-behavior: smooth }` otherwise
+  animates that scroll and breaks pages that scroll themselves on load, such
+  as the reader's `?page=N`. Don't change it back to a plain
+  `scrollTo(0, 0)`.
+- The reader is linked from About and from the Footer's Explore list, and is
+  listed in `sitemap.xml` and `llms.txt`.
+
+## Events & photo galleries (added 2026-12-25)
+
+- Data: `src/data/events.js` lists each event with its `slug`, title,
+  summary, `coverPosition` and `photos`. The **first photo is the cover**.
+  Covers were chosen to match the event name:
+  - SDGs: participants with SDGs Mini Olympics placards.
+  - Diani: beach, ocean and a "Stop Plastic Pollution" sign.
+  - Samba: the crowned Mr Samba and Ms Samba with their sashes.
+- The `/events` "Learn More" buttons show no photo count (removed at the
+  user's request, 2026-12-28).
+- `/events` cards have **no** duration ("5 Days Event" etc.), "Annual
+  Event" badge, location line or "Annual Events" eyebrow. The user removed
+  all of these on purpose, along with day counts in the summaries. Don't
+  add them back.
+- Each card's "Learn More" (`.event-cta` in `theme.css`) opens
+  `/events/<slug>` (`src/pages/EventGallery.jsx`). An unknown slug renders
+  `NotFound`.
+- The gallery has:
+  - a CSS-columns masonry grid;
+  - a full-screen lightbox (arrows, swipe, Esc, thumbnail filmstrip,
+    slideshow, focus trap, scroll lock);
+  - "More Event Galleries" cards for the other events.
+- Photos: `public/img/events/<slug>/NN.jpg` (max 1600px, q 0.8) and
+  `NN-sm.jpg` (640px, q 0.74).
+  - They were picked from `public/img1/SDGs miniolympics`,
+    `Diani Zero Plastics` and `Mr. and Mrs. Samba`.
+  - Left out: blurry, tilted, over-compressed or upscaled shots, and
+    near-duplicates (same moment or person and pose, or crops of another
+    photo). **Each photo appears once.**
+  - The phone-camera "CAMON 40 Pro" watermark strip was cropped off the
+    first five SDGs photos.
+  - When adding photos, keep that bar: check sharpness at lightbox size and
+    don't add a near-duplicate.
+  - Every photo needs its own specific `alt`; it doubles as the lightbox
+    caption.
+- Gallery routes are in `sitemap.xml` and `llms.txt`.
+
+## Terms & Conditions (added 2026-12-25)
+
+- `/terms` (`src/pages/Terms.jsx`) covers website use and data
+  protection. It refers to:
+  - the Constitution of Kenya, 2010 (Art. 27, 31, 33, 40, 53, 159);
+  - the Data Protection Act, 2019 (s.26 rights; consent for children's
+    data; ODPC complaints);
+  - the Computer Misuse and Cybercrimes Act, 2018;
+  - the Copyright Act (Cap. 130);
+  - the Children Act, 2022.
+- It must describe what the site **actually** does. If any of the following
+  changes, update the Terms in the same change. (The page shows no
+  "Last updated" date; the user had it removed on 2026-12-29.)
+  - the Contact form opens the user's email app;
+  - the Booking form sends nothing, and Donate shows bank details only;
+  - there are no online payments;
+  - GA4 runs only if enabled;
+  - fonts and icons come from Google Fonts and cdnjs.
+- It is the **single** set of terms for the organization (merged 2026-12-29).
+  It already includes every clause of the old site's terms at
+  sambasports.org/terms-and-conditions: continued use means you accept, and the terms work together with the privacy sections;
+  general information only, which may change without notice; no warranty; use at your own risk;
+  design and layout are covered by copyright; others' trademarks are acknowledged; unauthorised use
+  may lead to damages or be a criminal offence; links are not endorsements. It also
+  notes the earlier name SambaSports Youth Agenda and the P.O. Box. If the old site is
+  still live, its terms page should redirect to `/terms`.
+- `/privacy-policy` (`src/pages/PrivacyPolicy.jsx`, added 2026-12-29) is the old
+  site's privacy policy copied **word for word**, at the user's request, with the
+  original effective date of 17/12/2018. Parts of it describe things this site doesn't do,
+  such as promotional emails, market research, fax and traffic-log cookies. So a note at
+  the top, and a line in Terms section 6, say the Terms apply where the two differ. Keep
+  that note while the wording is unchanged. It's linked next to Terms in the footer
+  copyright bar.
+- It hasn't been reviewed by a Kenyan advocate, so recommend one before
+  relying on it. The organization must also confirm the photo-consent
+  statement (section 5).
+
+## Donations & social links (added 2026-12-28)
+
+- **Bank details**: the organization's donation account is in
+  `src/data/bankDetails.js` (Equity Bank, account name SAMBASPORTS YOUTH
+  AGENDA CENTER, KES). The screenshot the user supplied cut the name off at
+  "CE"; they confirmed it stands for "Center". Change these only on the
+  organization's instruction, and only in that file.
+- `src/components/BankDetails.jsx` renders them, with copy buttons. It sits
+  in **every "support us" section**: the Donate page, the About CTA, the
+  Events "Want to Participate or Sponsor?" box and the Programs CTA. If you
+  add a new support/donate section, put `<BankDetails />` in it too.
+- The Donate page's old amount form ($10/$20/$30, "Donate Now") was removed.
+  It sent nothing and looked like a payment. Don't bring back a payment-style
+  form unless a real payment flow exists, and update the Terms if one does.
+- **X (Twitter)**: https://x.com/samba4youth. **YouTube**:
+  https://www.youtube.com/@sambasportsyouthagenda (`YOUTUBE_URL`).
+- **Facebook**: https://www.facebook.com/YouthSambaSports. Social URLs live in
+  `src/data/social.js` (Footer icons, `FacebookCta`). `FacebookCta` is a
+  plain outbound link banner on Contact and Events. It's deliberately **not**
+  an embedded Facebook widget, which would load Facebook scripts and cookies
+  and need CSP and Terms changes. The footer's LinkedIn icon was removed
+  because it had no URL. Re-add it to `SOCIAL_LINKS` once there is one.
+
+## Get Involved (added 2026-12-28)
+
+- `/get-involved` (`src/pages/GetInvolved.jsx`) is a hub with seven ways
+  to help, plus a "Give Financially" card linking to `/donate`. Each way has
+  its own request form at `/get-involved/<slug>`
+  (`src/pages/GetInvolvedForm.jsx`). The ways and their questions are in
+  `src/data/involvement.js`. To add a way, add it there, then add it to
+  `sitemap.xml` and `llms.txt`.
+- The "Get Involved" buttons on About, Programs and Events link here.
+- **There is no backend.** Like Contact, submitting opens the visitor's email
+  app with the request filled in (to `info@sambasportsyouth.org`). The
+  confirmation must keep saying that the request is reviewed, and a
+  follow-up email sent, **once they press Send**. It must never claim the
+  site submitted anything. It also offers a "copy request" fallback.
+- To make submission one-click, add a form service or backend (for example
+  Formspree, or the portal's Supabase). Then add its origin to
+  `connect-src` in `vercel.json`, change the confirmation wording, and
+  update Terms section 6.
+- "Join a Program" asks for parent/guardian permission for under-18s, as the
+  Data Protection Act, 2019 requires. Keep it.
+
+## Testimonials (updated 2026-12-28)
+
+- `src/data/testimonials.js` holds the four testimonials (Joe Smith, Hon.
+  Athman Mwamwiri, Nasiphi Nas Kafu, Lucy Ndemo), word for word from the old
+  site's "What They Say...". `TestimonialItems` renders them for both Home
+  and `/testimonial`.
+- Photos are the ones the old site used for each person, cropped to 256×256
+  around the face: `public/img/testimonial-<name>.jpg`.
+- Lucy Ndemo's quote is partly Swahili. That part carries `lang="sw"`.
+
+## YouTube videos (added 2026-12-28)
+
+- `src/components/YouTubeEmbed.jsx` is a click-to-play player. It shows the
+  thumbnail and loads `youtube-nocookie.com` only when someone presses play.
+  Use it for every video. Never paste a raw YouTube iframe.
+- Every video comes from the org's channel and was picked by its title:
+  - About, "How Our Journey Began": "The thinking behind the formation of
+    SambaSports Youth Agenda programs".
+  - Each event gallery: a video in `events.js` (`video`) from the same year
+    as the photos.
+- Don't write event copy that a video or the org can't back up. (The old
+  Sports page once showed made-up events playing an unrelated stock video;
+  that page is now a ComingSoon placeholder.)
+- `vercel.json` CSP has `frame-src https://www.youtube-nocookie.com
+  https://www.google.com`. Before that, the deployed site blocked the
+  Contact page's Google Map too. Terms section 6 mentions both.
+
+## Blog (added 2026-12-28)
+
+- `/blog` (`src/pages/Blog.jsx`) lists 113 posts, 12 per page (`?page=`),
+  with the newest shown large on page 1. The search box and year filter
+  were removed at the user's request (2026-12-28); don't add them back. `/blog/:slug`
+  (`src/pages/BlogPost.jsx`) shows a whole post; it's the "Read More"
+  target. An unknown slug renders `NotFound`.
+- The posts were imported once from the old WordPress site
+  (`www.sambasports.org/wp-json/wp/v2/posts`). The default "Hello world!"
+  post was left out. Slugs match the old site's, except that "hello-world"
+  became `welcome-to-samba-sports` and "2419" got a slug from its title.
+- `src/data/blog/index.js` holds the list, newest first. Each post body is
+  in `src/data/blog/posts/<slug>.js` and loads on demand. Both are
+  generated files, so edit a post's text there directly.
+- The HTML was cleaned on import. Only p, h2-h4, lists, strong/em, a, br,
+  blockquote, figure/figcaption, img and sup are kept, with no classes,
+  styles or scripts. Links to other old-site posts point to `/blog/<slug>`.
+  Facebook hashtag links became plain text. `BlogPost` renders the HTML with
+  `dangerouslySetInnerHTML`, so any new post HTML must be just as clean.
+- Photos are in `public/img/blog/<slug>/`:
+  - `cover.jpg`, max 1200px wide;
+  - `cover-sm.jpg`, 640px, for the list cards;
+  - `NN.jpg`, max 1000px.
+  Quality is 0.78 and EXIF rotation is applied. Most old images had no alt
+  text, so those read "Photo N from the story “title”". Write specific alt
+  text when you edit a post.
+- Covers are never cropped on the post page, because many are portraits.
+- All posts are in `sitemap.xml`, each with its WordPress "modified" date
+  as `<lastmod>`.
+- **Stories of Change** (added 2026-12-28): twelve stories typed in from
+  `public/img1/Stories/reviewed website stories.docx`, in
+  `src/data/stories.js`. Page 1 of `/blog` shows them as cards **below** the "News From the Field"
+  list (the user wants the news first)
+  (`src/components/StoryCard.jsx`, anchor `#stories-of-change`). Each one has
+  its own page at `/stories/<slug>` (`src/pages/Story.jsx`), with a hero,
+  numbered subheadings, a pull quote, "At a Glance" figures and partners.
+  - The story text is the document's own; only the subheadings were added.
+    Pull quotes and figures must come from the story itself.
+  - The document has no dates or photos, so none are shown. Don't invent them.
+  - Never link or serve the .docx itself.
+  - The document's other eleven stories were already old blog posts, so they
+    were not added again.
+- One post ("NGOs and residents launch campaign to save Diani Beach...")
+  reproduces a The Star newspaper article, as the old site did.
+
+## Partners (added 2026-12-29)
+
+- `src/data/partners.js` holds the organization's own partner list (supplied
+  2026-12-29), in nine groups in their order: Government, Commissions &
+  Authorities, UN Bodies, International Partners, Corporates, National and
+  Local Civil Society, Media, and Creatives & Arts. Add or remove partners
+  only there, and only on the organization's word.
+- `/partners` (`src/pages/Partners.jsx`) lists every group, with jump links,
+  and ends with a "Partner With Us" link to `/get-involved/partner`. It is no longer
+  a ComingSoon placeholder, so it is in `sitemap.xml` and `llms.txt`.
+- Home "Our Partners" (renamed from "Key Partners & Funders", 2026-12-29) is
+  an Owl logo slider (`.logo-slider`) of **every** partner, ungrouped:
+  - each card shows the logo and the organisation's name;
+  - at most 5 cards are visible at once (5/4/3/2 by width), and it autoplays
+    (stops for reduced motion and pauses on hover);
+  - the order is `SLIDER_PARTNERS` in `partners.js`. Groups appear only on
+    `/partners`.
+  The old carousel showed Amkeni Foundation, UNICEF and USAID, which aren't on
+  the organisation's list, so don't bring them back.
+- **Logos**: `public/img/partners/<slug>.webp`, with whitespace trimmed and a
+  maximum size of 480×240. The map with dimensions is `src/data/partnerLogos.js`.
+  The slug comes from `partnerSlug(name)`.
+  - They were taken from each organisation's own website or its Wikipedia
+    article, and every one was checked by eye.
+  - The seven national government offices (County Governments, County
+    Commissioners, NGAO, County Director of Education and the three State
+    Departments) share `coat-of-arms-of-kenya.webp`, which they use officially.
+  - `PartnerBadge` shows the logo, or a monogram when no logo is on file. Never
+    put another organisation's logo in place of a missing one.
 
 ## SEO / technical hygiene — required for every page
 
@@ -97,10 +440,29 @@ centrally — don't index near-duplicate placeholder pages.
   site-wide `<head>` tag, prefer putting it in `Seo.jsx`'s defaults over
   `index.html`, for the same reason.
 - `og:image`/`twitter:image` default to `public/img/og-image.jpg` (1200×630,
-  a real photo of the SambaSports HQ). Structured data (`NGO` schema, which
-  is what Google recommends for a non-profit and still carries the
-  address/phone fields that power local-search/"local business" style
-  results) lives on the Home page in `src/pages/Home.jsx`.
+  a real photo of the SambaSports HQ).
+- **Structured data (JSON-LD, updated 2026-12-29)**: the nodes are built in
+  `src/lib/structuredData.js`. `Seo` combines them into **one** `@graph`
+  script per page, and escapes `<`.
+  - Home: `ORGANIZATION` (`NGO` type, with `@id` `/#organization`; `sameAs`
+    comes from `SOCIAL_LINKS`) and `WEBSITE`. There's no `SearchAction`,
+    because the site has no search page.
+  - Every indexable inner page gets a `BreadcrumbList` automatically ("Home >
+    title"). Pages with a deeper visible trail pass `breadcrumbs`: blog
+    post, story, event gallery, Get Involved form and Strategic Plan. Do the
+    same for any new nested page.
+  - Blog posts are `BlogPosting` and stories are `Article`, with `ORG_REF` as
+    author and publisher.
+  - noindex pages get no JSON-LD.
+  - Never mark up what the site can't back up. That rules out:
+    - `Event`, since the events have no dates on the site and Google requires
+      `startDate`;
+    - `VideoObject`, since we don't hold upload dates;
+    - `FAQPage`, since there's no FAQ;
+    - review or rating markup for testimonials (Google bans self-serving
+      reviews).
+    Add these only once the real data exists. Test changes with Google's Rich
+    Results Test.
 - `GENERATE_SOURCEMAP=false` is set via `.env` — don't remove it; production
   builds should not ship source maps.
 - All images need real, specific `alt` text (not filenames, not empty).
@@ -113,10 +475,22 @@ This site went through a real performance pass; the choices below are
 deliberate, not accidental, and undoing them silently would reintroduce
 problems that were fixed on purpose:
 
-- jQuery, Bootstrap's JS, WOW.js, and Owl Carousel are bundled via
+- jQuery, Bootstrap's JS and WOW.js are bundled via
   `src/vendor.js` / `src/vendor-setup/jquery.js` — imported once, not
   loaded as separate `<script>` tags in `index.html`. This keeps them out
   of the blocking-script chain that used to delay React's first render.
+- Bundle audit (2026-12-29) cut the main chunk from 152.7 KB to 125.6 KB
+  gzipped:
+  - `vendor.js` imports only the two Bootstrap plugins the markup uses,
+    Collapse (navbar toggler) and Carousel (Home hero), and exposes them as
+    `window.bootstrap`. Popper and the other plugins aren't shipped. If you
+    add markup using another plugin (dropdown, modal, tooltip…), import it
+    there too.
+  - Owl Carousel is imported by `src/hooks/useOwlCarousel.js`, so it loads
+    only with pages that have a carousel. Don't move it back to `vendor.js`.
+  - `src/components/RouteErrorBoundary.jsx` wraps the routed `<Outlet>` in
+    `Layout.jsx` (keyed by pathname). A failed chunk download or a render
+    error shows a reload message while the header and footer stay.
 - WOW.js's live-DOM-watching breaks once bundled (see the comment in
   `src/components/Layout.jsx`'s `RouteWowSync`) — new lazily-loaded route
   content needs `.sync()`, which `RouteWowSync` already handles. Don't
@@ -127,6 +501,23 @@ problems that were fixed on purpose:
 - Images are compressed and given explicit dimensions (`width`/`height` or
   `aspectRatio` in `style`) to avoid layout shift — do this for any new
   image you add, using `sips`/Pillow to resize/compress before committing.
+  (On Windows without either, drawing the image to a browser canvas through
+  Playwright and exporting it as JPEG works fine.)
+- `public/img1/` holds the organization's raw, full-size photo library
+  (about 156 MB, in folders such as `TEAM/` and `SDGs miniolympics/`). It's
+  source material: **never reference `/img1/...` from JSX.** Resize and
+  compress the photo you need, then save it into `public/img/` with a
+  descriptive kebab-case name. For example, the Home "Who We Are" photos are
+  `sdgs-mini-olympics-young-goalkeeper.jpg` (from
+  `img1/SDGs miniolympics/IMG_20260516_145319_359.jpg`) and
+  `mohamed-mwachausa-award.jpg` (from `img1/TEAM/Mwachausa Mohamed.jpg`).
+  Everything under `public/` is copied into the build and deployed, so
+  `img1/` should not ship. Keep it outside `public/`, or out of the deploy.
+- Home "Who We Are" image stack: the main photo is portrait in a wide,
+  fixed-height frame, so its crop is anchored with `objectPosition: 'center
+  top'`. The corner badge is resized at <576px and at 992-1199px
+  (`style.css`) so it doesn't cover the goalkeeper's face. If you swap either
+  photo, re-check the section at 360, 576, 768, 1024 and 1366px.
 - `public/css/bootstrap.min.css` is PurgeCSS'd against actual usage. If you
   introduce a new Bootstrap class that isn't already used anywhere in
   `src/`, it may get purged out — re-run PurgeCSS (see git history /

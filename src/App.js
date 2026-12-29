@@ -4,14 +4,25 @@ import Layout from "./components/Layout";
 
 const Home = lazy(() => import("./pages/Home"));
 const About = lazy(() => import("./pages/About"));
+const StrategicPlan = lazy(() => import("./pages/StrategicPlan"));
 const Programs = lazy(() => import("./pages/Programs"));
 const Service = lazy(() => import("./pages/Service"));
+const Booking = lazy(() => import("./pages/Booking"));
+const BookingComingSoon = lazy(() => import("./pages/BookingComingSoon"));
 const Donate = lazy(() => import("./pages/Donate"));
 const Team = lazy(() => import("./pages/Team"));
 const Testimonial = lazy(() => import("./pages/Testimonial"));
 const Events = lazy(() => import("./pages/Events"));
+const EventGallery = lazy(() => import("./pages/EventGallery"));
 const Partners = lazy(() => import("./pages/Partners"));
+const Blog = lazy(() => import("./pages/Blog"));
+const GetInvolved = lazy(() => import("./pages/GetInvolved"));
+const GetInvolvedForm = lazy(() => import("./pages/GetInvolvedForm"));
+const BlogPost = lazy(() => import("./pages/BlogPost"));
+const Story = lazy(() => import("./pages/Story"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Terms = lazy(() => import("./pages/Terms"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const Admin = lazy(() => import("./pages/departments/Admin"));
@@ -34,14 +45,25 @@ function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/strategic-plan" element={<StrategicPlan />} />
           <Route path="/programs" element={<Programs />} />
           <Route path="/service" element={<Service />} />
+          <Route path="/booking" element={<Booking />} />
+          <Route path="/booking/coming-soon" element={<BookingComingSoon />} />
           <Route path="/donate" element={<Donate />} />
           <Route path="/team" element={<Team />} />
           <Route path="/testimonial" element={<Testimonial />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/events/:slug" element={<EventGallery />} />
           <Route path="/partners" element={<Partners />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/get-involved" element={<GetInvolved />} />
+          <Route path="/get-involved/:slug" element={<GetInvolvedForm />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/stories/:slug" element={<Story />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
           <Route path="/departments/admin" element={<Admin />} />
           <Route path="/departments/sports" element={<Sports />} />

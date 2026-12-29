@@ -6,7 +6,7 @@ function Service() {
     <div>
       <Seo
         title="Our Services"
-        description="Book Samba Sound event sound system rental, events hire & catering, and professional event documentation from SambaSports Youth Trust in Kwale County, Kenya."
+        description="Book Samba Sound event sound system rental and professional event documentation (photography, videography, documentaries) from SambaSports Youth Trust in Kwale County, Kenya."
         path="/service"
       />
       {/* Page Header Start */}
@@ -32,43 +32,25 @@ function Service() {
           <div className="row g-4 justify-content-center">
             {/* Service 1: Samba Sound */}
             <div className="col-lg-4 col-md-6">
-              <div className="service-item bg-white text-center h-100 p-4 p-xl-5">
-                <img loading="lazy" className="img-fluid mb-4" src="/img/SAMBASOUND LOGO.jpg" alt="Samba Sound" style={{maxHeight: 80, width: 'auto'}} />
+              <div className="service-item bg-white text-center h-100 p-4 p-xl-5 d-flex flex-column">
                 <h4 className="mb-3">Samba Sound</h4>
                 <p className="mb-4">Professional sound system rental for events, concerts, and community gatherings. High-quality audio equipment with experienced technicians.</p>
-                <Link className="btn btn-outline-danger px-3" to="/contact">
-                  Book Now
-                  <div className="d-inline-flex btn-sm-square bg-danger text-white rounded-circle ms-2">
-                    <i className="fa fa-arrow-right" />
-                  </div>
+                <Link className="book-cta" to="/booking?service=samba-sound" aria-label="Book Now: Samba Sound">
+                  <span className="book-cta-icon" aria-hidden="true"><i className="fas fa-headphones" /></span>
+                  <span className="book-cta-text">Book Now</span>
+                  <span className="book-cta-arrow" aria-hidden="true"><i className="fa fa-arrow-right" /></span>
                 </Link>
               </div>
             </div>
-            {/* Service 2: Events Hire & Catering */}
+            {/* Service 2: Event Documentation */}
             <div className="col-lg-4 col-md-6">
-              <div className="service-item bg-white text-center h-100 p-4 p-xl-5">
-                <img loading="lazy" className="img-fluid mb-4" src="/img/icon-catering.png" alt="Events Hire & Catering" style={{maxHeight: 80, width: 'auto'}} onError={(e) => { e.target.style.display = 'none'; }} />
-                <h4 className="mb-3">Events Hire &amp; Catering</h4>
-                <p className="mb-4">Full-service event planning, equipment hire (tents, chairs, tables), and delicious catering for weddings, corporate events, and parties.</p>
-                <Link className="btn btn-outline-danger px-3" to="/contact">
-                  Book Now
-                  <div className="d-inline-flex btn-sm-square bg-danger text-white rounded-circle ms-2">
-                    <i className="fa fa-arrow-right" />
-                  </div>
-                </Link>
-              </div>
-            </div>
-            {/* Service 3: Event Documentation (NEW) */}
-            <div className="col-lg-4 col-md-6">
-              <div className="service-item bg-white text-center h-100 p-4 p-xl-5">
-                <img loading="lazy" className="img-fluid mb-4" src="/img/icon-documentation.png" alt="Event Documentation" style={{maxHeight: 80, width: 'auto'}} onError={(e) => { e.target.style.display = 'none'; }} />
+              <div className="service-item bg-white text-center h-100 p-4 p-xl-5 d-flex flex-column">
                 <h4 className="mb-3">Event Documentation</h4>
                 <p className="mb-4">Professional media coverage including photography, videography, and corporate documentaries. Capturing your special moments with creativity and excellence.</p>
-                <Link className="btn btn-outline-danger px-3" to="/contact">
-                  Book Now
-                  <div className="d-inline-flex btn-sm-square bg-danger text-white rounded-circle ms-2">
-                    <i className="fa fa-arrow-right" />
-                  </div>
+                <Link className="book-cta" to="/booking?service=event-documentation" aria-label="Book Now: Event Documentation">
+                  <span className="book-cta-icon" aria-hidden="true"><i className="fas fa-camera" /></span>
+                  <span className="book-cta-text">Book Now</span>
+                  <span className="book-cta-arrow" aria-hidden="true"><i className="fa fa-arrow-right" /></span>
                 </Link>
               </div>
             </div>

@@ -1,12 +1,17 @@
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import StrategicPlanSection from "../components/StrategicPlanSection";
+import BankDetails from "../components/BankDetails";
+import YouTubeEmbed from "../components/YouTubeEmbed";
+import { YOUTUBE_URL } from "../data/social";
+import CountUp from "../components/CountUp";
 
 function About() {
   return (
     <div>
       <Seo
         title="About Us"
-        description="Learn about SambaSports Youth Trust's mission, vision, pillars, and Sports for Development (S4D) model empowering young people in Kwale County, Kenya since 2018."
+        description="Learn about SambaSports Youth Trust's mission, vision, pillars and Strategic Plan 2024-2028: five objectives for empowering young people in Kwale County, Kenya through Sports for Development."
         path="/about"
       />
       {/* Page Header Start */}
@@ -59,7 +64,7 @@ function About() {
             </div>
             <div className="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
               <div className="hover-zoom-img rounded-4 shadow overflow-hidden">
-                <img loading="lazy" src="/img/our story.jpg" alt="SambaSports Youth Innovation" className="img-fluid w-100" style={{ objectFit: 'cover' }} />
+                <img loading="lazy" src="/img/sdgs-mini-olympics-community-address.jpg" width="1200" height="1010" alt="A speaker with a microphone addresses young people and community members in the stands at the Kwale SDGs Mini Olympics" className="img-fluid w-100" style={{ objectFit: 'cover' }} />
               </div>
             </div>
           </div>
@@ -132,96 +137,23 @@ function About() {
           </div>
         </div>
       </div>
-      {/* Strategic Focus Section */}
-      <div className="container-xxl py-5">
-        <div className="container">
-          <div className="text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
-            <h2 className="text-brand-green display-6 mb-4">Strategic Focus (2024-2028)</h2>
-            <p className="mx-auto" style={{ maxWidth: 600 }}>Our roadmap for creating lasting impact in the community</p>
-          </div>
-          <div className="row g-4">
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 border-start-4 border-danger rounded-4 bg-light hover-lift">
-                <div className="card-body p-4">
-                  <i className="fas fa-rocket fa-2x text-danger mb-3" />
-                  <h4>Youth Empowerment</h4>
-                  <p className="mb-0">Life skills training, mentorship, and career guidance.</p>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 border-start-4 border-danger rounded-4 bg-light hover-lift">
-                <div className="card-body p-4">
-                  <i className="fas fa-handshake fa-2x text-danger mb-3" />
-                  <h4>Community Cohesion</h4>
-                  <p className="mb-0">Peacebuilding through sports, interfaith dialogues, and social inclusion programs.</p>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 border-start-4 border-danger rounded-4 bg-light hover-lift">
-                <div className="card-body p-4">
-                  <i className="fas fa-leaf fa-2x text-danger mb-3" />
-                  <h4>Environmental Sustainability</h4>
-                  <p className="mb-0">Climate action projects, waste management, and green partnerships.</p>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 border-start-4 border-danger rounded-4 bg-light hover-lift">
-                <div className="card-body p-4">
-                  <i className="fas fa-heartbeat fa-2x text-danger mb-3" />
-                  <h4>Wellness &amp; Mental Health</h4>
-                  <p className="mb-0">Trauma healing, relational wellness, and psychosocial support.</p>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6 col-lg-4">
-              <div className="card h-100 border-0 border-start-4 border-danger rounded-4 bg-light hover-lift">
-                <div className="card-body p-4">
-                  <i className="fas fa-trophy fa-2x text-danger mb-3" />
-                  <h4>Talent Development</h4>
-                  <p className="mb-0">Establishing a Sports for Development Resource Center for nurturing marketable talents.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Strategic Plan 2024-2028 Section */}
+      <StrategicPlanSection />
       {/* YouTube Story Video Section */}
       <div className="container-xxl py-5 bg-light">
         <div className="container">
           <div className="row g-5 align-items-center">
             <div className="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-              <h2 className="text-brand-green display-6 mb-4">Our Journey, Impact &amp; Vision</h2>
-              <p className="mb-3 lh-lg">Watch this video to learn about how SambaSports Youth Trust was founded in 2018, the challenges we've overcome, the lives we've transformed, and our ambitious vision for the future of young people in Kenya.</p>
-              <div className="mt-4">
-                <div className="d-flex align-items-center mb-3">
-                  <i className="fas fa-check-circle text-danger me-3 fa-2x" />
-                  <span>How it all began in Kwale County</span>
-                </div>
-                <div className="d-flex align-items-center mb-3">
-                  <i className="fas fa-check-circle text-danger me-3 fa-2x" />
-                  <span>Our Sports for Development (S4D) approach</span>
-                </div>
-                <div className="d-flex align-items-center mb-3">
-                  <i className="fas fa-check-circle text-danger me-3 fa-2x" />
-                  <span>Impact stories from the community</span>
-                </div>
-                <div className="d-flex align-items-center">
-                  <i className="fas fa-check-circle text-danger me-3 fa-2x" />
-                  <span>Our vision for the next 5 years</span>
-                </div>
-              </div>
+              <h2 className="text-brand-green display-6 mb-4">How Our Journey Began</h2>
+              <p className="mb-3 lh-lg">Hear the thinking behind the formation of SambaSports Youth Agenda and the programs we run with young people in Kwale County and across the Coast.</p>
+              <p className="mb-4 lh-lg">There's much more on our YouTube channel: event highlights, documentaries and stories from the young people we work with.</p>
+              <a className="btn btn-outline-danger rounded-pill px-4 py-2" href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">
+                <i className="fab fa-youtube me-2" aria-hidden="true" />Visit Our YouTube Channel
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
             </div>
             <div className="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
-              <div className="ratio ratio-16x9 rounded-4 shadow overflow-hidden">
-                <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_PLACEHOLDER" title="SambaSports Youth Trust - Our Story" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen>
-                </iframe>
-              </div>
-              <p className="text-center text-muted mt-3 small">
-                <i className="fas fa-info-circle me-1" /> Replace "YOUR_VIDEO_ID_PLACEHOLDER" with your actual YouTube video ID
-              </p>
+              <YouTubeEmbed id="7FKcUvt-vxo" title="The thinking behind the formation of SambaSports Youth Agenda programs" />
             </div>
           </div>
         </div>
@@ -233,12 +165,15 @@ function About() {
             <h2 className="text-brand-green display-6 mb-4">Making a Difference, One Life at a Time</h2>
             <p className="mx-auto" style={{ maxWidth: 600 }}>Since 2018, we've been transforming communities and empowering young people across Kwale County and beyond.</p>
           </div>
-          <div className="row g-4">
+          <div className="row g-4 justify-content-center">
             {[
-              { icon: "fa-users", target: 5000, title: "Youth Reached", text: "Young people empowered through sports and mentorship programs" },
-              { icon: "fa-chalkboard-teacher", target: 25, title: "Partner Schools", text: "Educational institutions benefiting from our mentorship programs" },
-              { icon: "fa-hand-holding-heart", target: 15, title: "Active Projects", text: "Ongoing initiatives in education, environment, and youth development" },
-              { icon: "fa-globe-africa", target: 8, title: "Global Partners", text: "International organizations supporting our mission" },
+              { icon: "fa-users", target: 93000, plus: true, title: "Youth Reached", text: "Young people reached through our sports, arts and mentorship programs" },
+              { icon: "fa-child", target: 67000, plus: true, title: "Children Reached", text: "Children reached through our programs and community activities" },
+              { icon: "fa-user-friends", target: 25000, plus: true, title: "Parents & Guardians Reached", text: "Parents and guardians reached through our programs, including positive parenting sessions" },
+              { icon: "fa-chalkboard-teacher", target: 115, plus: false, title: "Partner Schools", text: "Educational institutions benefiting from our mentorship programs" },
+              { icon: "fa-hand-holding-heart", target: 5, plus: false, title: "Active Projects", text: "Ongoing initiatives in education, environment, and youth development" },
+              { icon: "fa-hands-helping", target: 70, plus: true, title: "Main Partners", text: "Partners working alongside us to deliver our programs" },
+              { icon: "fa-globe-africa", target: 12, plus: true, title: "Global Partners", text: "International organizations supporting our mission" },
             ].map((item) => (
               <div className="col-lg-3 col-md-6" key={item.title}>
                 <div className="card h-100 border-0 border-bottom-4 border-danger rounded-4 shadow-sm text-center hover-lift">
@@ -247,7 +182,7 @@ function About() {
                       <i className={`fas ${item.icon} fa-3x text-danger`} />
                     </div>
                     <div className="display-6 text-danger mb-1">
-                      <span className="counter" data-target={item.target}>0</span>+
+                      <CountUp end={item.target} />{item.plus && "+"}
                     </div>
                     <h4 className="text-brand-green fs-5 fw-bold mb-2">{item.title}</h4>
                     <p className="text-muted small mb-0">{item.text}</p>
@@ -267,9 +202,10 @@ function About() {
                 <h2 className="text-brand-green mb-3">Join Us in Colouring the World of Young People</h2>
                 <p className="text-secondary mb-4">Together, we can create a safe and secure world full of possibilities for every young person in Kenya.</p>
                 <div className="d-flex justify-content-center gap-3 flex-wrap">
-                  <Link className="btn btn-outline-danger py-2 px-4 fw-bold" to="/contact">Get Involved</Link>
+                  <Link className="btn btn-outline-danger py-2 px-4 fw-bold" to="/get-involved">Get Involved</Link>
                   <Link className="btn btn-outline-danger py-2 px-4 fw-bold" to="/donate">Support Our Work</Link>
                 </div>
+                <BankDetails compact className="mt-4" />
               </div>
             </div>
           </div>

@@ -79,6 +79,14 @@
     color: #FFFFFF !important;
 }
 
+/* The transparent-background override above also defeats Bootstrap's own
+   checked state for btn-check toggles (e.g. the service picker on /booking),
+   so restore the filled look for a selected toggle. */
+.btn-check:checked + .btn-outline-primary, .btn-check:checked + .btn-outline-danger {
+    background-color: var(--primary-red) !important;
+    color: #FFFFFF !important;
+}
+
 .btn-square {
     width: 38px;
     height: 38px;
@@ -413,14 +421,12 @@
     }
 }
 
-/* Real photos of the actual people quoted aren't available, so each
-   testimonial shows a generic profile icon (.testimonial-avatar-placeholder)
-   instead of a stand-in stock photo that would misrepresent who they are. */
-.testimonial-avatar-placeholder {
-    background: var(--brand-cream, #FFF3CD);
-    color: var(--primary-red);
-    font-size: 2.5rem;
+/* Each testimonial shows the real photo of the person quoted (from the
+   organization's previous website; see src/data/testimonials.js). */
+.testimonial-avatar {
+    display: block;
     border: 3px solid #FFD966;
+    background: var(--brand-cream, #FFF3CD);
     transition: .5s;
 }
 
@@ -437,7 +443,7 @@
     color: #2A0E12;
 }
 
-.testimonial-carousel .owl-item .testimonial-text span {
+.testimonial-carousel .owl-item .testimonial-text > span {
     color: #E63946;
 }
 
@@ -455,11 +461,11 @@
     color: #2A0E12 !important;
 }
 
-.testimonial-carousel .owl-item.center .testimonial-text span {
+.testimonial-carousel .owl-item.center .testimonial-text > span {
     color: #E63946 !important;
 }
 
-.testimonial-carousel .owl-item.center .testimonial-avatar-placeholder {
+.testimonial-carousel .owl-item.center .testimonial-avatar {
     border-color: var(--primary-red);
     transform: scale(1.05);
 }
@@ -723,6 +729,23 @@
     }
 }
 
+/* The main photo's subjects sit in its upper-right area (a young goalkeeper's
+   face). Where the column is narrow relative to the badge - phones, and the
+   992-1199px range where the image column is only ~440px wide - a full-size
+   badge would cover that face, so shrink it there. */
+@media (max-width: 575.98px) {
+    .about-section .floating-image {
+        width: 90px;
+        height: 90px;
+    }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .about-section .floating-image {
+        width: 130px;
+        height: 130px;
+    }
+}
+
 .about-badge {
     display: inline-block;
     background: linear-gradient(135deg, #E63946, #C1121F);
@@ -865,29 +888,6 @@
 .event-card:hover {
     transform: translateY(-10px);
     box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-}
-
-.event-badge {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: #E63946;
-    color: white;
-    padding: 5px 15px;
-    border-radius: 30px;
-    font-size: 12px;
-    font-weight: bold;
-    z-index: 1;
-}
-
-.event-duration {
-    display: inline-block;
-    background: #2A0E12;
-    color: white;
-    padding: 3px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    margin-bottom: 15px;
 }
 
 /* ============================================ */

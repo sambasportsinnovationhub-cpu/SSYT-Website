@@ -20,6 +20,7 @@ function Header() {
             <NavLink to="/programs" className={navLinkClass}>Programs</NavLink>
             <NavLink to="/service" className={navLinkClass}>Services</NavLink>
             <NavLink to="/events" className={navLinkClass}>Events</NavLink>
+            <NavLink to="/blog" className={navLinkClass}>Blog</NavLink>
             <NavLink to="/contact" className={navLinkClass}>Contact Us</NavLink>
           </div>
         </div>

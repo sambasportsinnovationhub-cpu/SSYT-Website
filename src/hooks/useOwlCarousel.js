@@ -1,4 +1,9 @@
 import { useEffect } from "react";
+// Owl Carousel is imported here, not in src/vendor.js, so webpack puts it in
+// a shared on-demand chunk that loads only with the pages that use this hook
+// (Home, Testimonial, Sports, Media). It reads window.jQuery when it
+// evaluates, which the main bundle (src/vendor.js) has already set up.
+import "owl.carousel";
 
 // Initializes a jQuery owlCarousel instance on the given selector after mount,
 // and destroys it on unmount/re-run so navigating between routes doesn't leak instances.

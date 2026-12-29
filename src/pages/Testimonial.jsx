@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import useOwlCarousel from "../hooks/useOwlCarousel";
 import Seo from "../components/Seo";
+import TestimonialItems from "../components/TestimonialItems";
 
 function Testimonial() {
   useOwlCarousel(".testimonial-carousel", {
@@ -48,36 +49,7 @@ function Testimonial() {
             <h2 className="display-6 mb-5">Trusted By Thousands Of People And Nonprofits</h2>
           </div>
           <div className="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s">
-            <div className="testimonial-item text-center">
-              <div className="testimonial-avatar-placeholder rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4" style={{width: 100, height: 100}} role="img" aria-label={`Portrait placeholder for $' + alt + '`}>
-                <i className="fas fa-user" aria-hidden="true" />
-              </div>
-              <div className="testimonial-text rounded text-center p-4">
-                <p>You guys are exceptional in your youth Empowerment work through Sports. You have creatively used Sports, Fun and Games to influence youth to dream positively again.</p>
-                <h5 className="mb-1">Joe Smith</h5>
-                <span className="fst-italic">Manager, SHIFT, USA.</span>
-              </div>
-            </div>
-            <div className="testimonial-item text-center">
-              <div className="testimonial-avatar-placeholder rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4" style={{width: 100, height: 100}} role="img" aria-label={`Portrait placeholder for $' + alt + '`}>
-                <i className="fas fa-user" aria-hidden="true" />
-              </div>
-              <div className="testimonial-text rounded text-center p-4">
-                <p>I travel all the way from Mombasa to come to Kwale County, just to witness what SambaSports is doing with the young generation! For us in Mombasa County, we are jealous of what Mohamed Mwachausa is doing to Kwale community, transforming the lives of vulnerable youth through SambaSports. We see SambaSports as a mentorship hub, guiding youth to possibilities of rising to their dreams.</p>
-                <h5 className="mb-1">Hon. Athman Mwamwiri</h5>
-                <span className="fst-italic"> Mombasa County Assembly member</span>
-              </div>
-            </div>
-            <div className="testimonial-item text-center">
-              <div className="testimonial-avatar-placeholder rounded-circle d-flex align-items-center justify-content-center mx-auto mb-4" style={{width: 100, height: 100}} role="img" aria-label={`Portrait placeholder for $' + alt + '`}>
-                <i className="fas fa-user" aria-hidden="true" />
-              </div>
-              <div className="testimonial-text rounded text-center p-4">
-                <p>SambaSports feels like home! I can't imagine going back to Durban, South Africa, after all this fun and excitement with the youth in the field. Your home based approach, care and humility makes them feel like a family .You truly give them a purpose for their existence. Kudos SambaSports.</p>
-                <h5 className="mb-1">Nasiphi Nas Kafu</h5>
-                <span className="fst-italic">Director, PeacePlayers, South Africa</span>
-              </div>
-            </div>
+            <TestimonialItems />
           </div>
         </div>
       </div>

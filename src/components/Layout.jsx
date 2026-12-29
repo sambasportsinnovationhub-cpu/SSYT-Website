@@ -4,9 +4,9 @@ import Header from "./Header";
 import Footer from "./Footer";
 import Spinner from "./Spinner";
 import BackToTop from "./BackToTop";
+import RouteErrorBoundary from "./RouteErrorBoundary";
 import Analytics from "./Analytics";
 import { pageview } from "../lib/analytics";
-
 // One shared WOW instance for the app's lifetime. Bundling wowjs through
 // webpack breaks its MutationObserver-based live-DOM-watching (it detects
 // the observer via `this.MutationObserver`, which is `window` in a real
@@ -37,9 +37,12 @@ function RouteWowSync({ pathname, children }) {
 function Layout() {
   const location = useLocation();
 
-  // Scroll to top on route change (SPA equivalent of loading a new page)
+  // Scroll to top on route change (SPA equivalent of loading a new page).
+  // "instant" matters: Bootstrap sets html { scroll-behavior: smooth }, which
+  // would otherwise animate this scroll and fight pages that scroll themselves
+  // on load (the Strategic Plan reader's ?page=N, Blog's #stories-of-change).
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [location.pathname]);
 
   // GA4 page view per route change. Deferred a tick so react-helmet-async has
@@ -92,11 +95,25 @@ function Layout() {
       <Analytics />
       <Spinner />
       <Header />
-      <Suspense fallback={<div style={{ minHeight: "60vh" }} />}>
-        <RouteWowSync pathname={location.pathname}>
-          <Outlet />
-        </RouteWowSync>
-      </Suspense>
+      {/* Every route is lazy-loaded (src/App.js). The error boundary keeps the
+          header and footer up if a page crashes or its chunk fails to download;
+          keyed on the path so moving to another page clears it. The loading
+          fallback holds the page height and only shows a spinner if a chunk
+          takes longer than a moment, so fast navigations don't flicker. */}
+      <RouteErrorBoundary key={location.pathname}>
+        <Suspense
+          fallback={
+            <div className="route-loading" role="status">
+              <span className="route-loading-ring" aria-hidden="true" />
+              <span className="visually-hidden">Loading page…</span>
+            </div>
+          }
+        >
+          <RouteWowSync pathname={location.pathname}>
+            <Outlet />
+          </RouteWowSync>
+        </Suspense>
+      </RouteErrorBoundary>
       <Footer />
       <BackToTop />
     </>

@@ -1,13 +1,17 @@
 import { Link } from "react-router-dom";
+import { SOCIAL_LINKS } from "../data/social";
 
 const EXPLORE = [
   { to: "/about", label: "About Us" },
+  { to: "/strategic-plan", label: "Strategic Plan" },
   { to: "/programs", label: "Programs" },
   { to: "/service", label: "Our Services" },
+  { to: "/booking", label: "Book a Service" },
   { to: "/events", label: "Events" },
   { to: "/team", label: "Our Team" },
   { to: "/testimonial", label: "Testimonials" },
   { to: "/partners", label: "Our Partners" },
+  { to: "/contact", label: "Contact Us" },
 ];
 
 const PROJECTS = [
@@ -31,27 +35,20 @@ function Footer() {
               <p className="mb-2"><i className="fa fa-phone-alt me-3"></i>+254 793 834 390</p>
               <p className="mb-4"><i className="fa fa-envelope me-3"></i>info@sambasportsyouth.org</p>
               <div className="d-flex pt-2">
-                <a className="btn btn-square me-1" href="https://x.com/Samba4Youth"><i className="fab fa-twitter"></i></a>
-                <a className="btn btn-square me-1" href="https://www.facebook.com/YouthSambaSports"><i className="fab fa-facebook-f"></i></a>
-                <a className="btn btn-square me-1" href="https://www.youtube.com/@sambasportsyouthagenda"><i className="fab fa-youtube"></i></a>
-                <a className="btn btn-square me-0" href=""><i className="fab fa-linkedin-in"></i></a>
+                {SOCIAL_LINKS.map(({ label, href, icon }) => (
+                  <a key={href} className="btn btn-square me-1" href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+                    <i className={icon} aria-hidden="true"></i>
+                  </a>
+                ))}
               </div>
             </div>
-            <div className="col-lg-3 col-md-6">
+            <div className="col-lg-4 col-md-6">
               <h5 className="text-light mb-4">Explore</h5>
               {EXPLORE.map((link) => (
                 <Link key={link.to} className="btn btn-link" to={link.to}>{link.label}</Link>
               ))}
             </div>
-            <div className="col-lg-2 col-md-6">
-              <h5 className="text-light mb-4">Get Involved</h5>
-              <Link className="btn btn-link" to="/donate">Donate</Link>
-              <Link className="btn btn-link" to="/contact">Contact Us</Link>
-              <Link className="btn btn-danger btn-sm rounded-pill mt-3 px-3" to="/donate">
-                <i className="fas fa-hand-holding-heart me-2"></i>Support Us
-              </Link>
-            </div>
-            <div className="col-lg-3 col-md-6">
+            <div className="col-lg-4 col-md-6">
               <h5 className="text-light mb-4">Our Projects</h5>
               {PROJECTS.map((p) => (
                 <Link key={p.to} className="btn btn-link" to={p.to}>{p.label}</Link>
@@ -63,6 +60,11 @@ function Footer() {
           <div className="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
             <div>
               &copy; {new Date().getFullYear()} <Link to="/">SambaSports Youth Trust</Link>. All Rights Reserved.
+            </div>
+            <div className="footer-legal">
+              <Link to="/terms">Terms &amp; Conditions</Link>
+              <span className="mx-2" aria-hidden="true">·</span>
+              <Link to="/privacy-policy">Privacy Policy</Link>
             </div>
           </div>
         </div>

@@ -1,0 +1,3 @@
+// Generated from www.sambasports.org (WordPress post 1066). Sanitized HTML.
+const html = "<p>SambaSports is part of the Global PeaceBuilders Converging at @ Tokeh Beach Resort , Sierra Leone, to discuss how to inspire peace, peaceful-conflict-resolution, and peaceful-Coexistence in the world.\nLots of learning, lots of sharing, lots of Networking.\n#PeaceIsPossible\n#insideoutpeace\n<img src=\"/img/blog/constellating-peace-from-the-inside-out/01.jpg\" width=\"1000\" height=\"562\" alt=\"Photo 1 from the story “Constellating Peace; From The Inside Out”\" loading=\"lazy\" decoding=\"async\"></p>";
+export default html;

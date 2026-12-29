@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import FacebookCta from "../components/FacebookCta";
 
 const CONTACT_EMAIL = "info@sambasportsyouth.org";
 
@@ -95,6 +96,11 @@ function Contact() {
                 <iframe title="SambaSports Youth Trust HQ Location" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5627.38555978245!2d39.591182035276034!3d-4.188431630574263!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1840415b4b9f5307%3A0x5210131dbefc8ccb!2sSamba%20Sports%20Youth%20Agenda%20HQs!5e0!3m2!1sen!2ske!4v1775564746093!5m2!1sen!2ske" width="100%" height={450} style={{border: 0}} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade">
                 </iframe>
               </div>
+            </div>
+          </div>
+          <div className="row mt-5">
+            <div className="col-12 wow fadeIn" data-wow-delay="0.1s">
+              <FacebookCta text="Message us on Facebook, or follow our page for news, photos and event updates." />
             </div>
           </div>
         </div>
