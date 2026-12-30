@@ -6,7 +6,7 @@ function Service() {
     <div>
       <Seo
         title="Our Services"
-        description="Book Samba Sound event sound system rental and professional event documentation (photography, videography, documentaries) from SambaSports Youth Trust in Kwale County, Kenya."
+        description="Book Samba Sound event sound system rental, professional event documentation, and consultancy in mentorship, training and capacity building from SambaSports Youth Trust in Kwale County, Kenya."
         path="/service"
       />
       {/* Page Header Start */}
@@ -49,6 +49,19 @@ function Service() {
                 <p className="mb-4">Professional media coverage including photography, videography, and corporate documentaries. Capturing your special moments with creativity and excellence.</p>
                 <Link className="book-cta" to="/booking?service=event-documentation" aria-label="Book Now: Event Documentation">
                   <span className="book-cta-icon" aria-hidden="true"><i className="fas fa-camera" /></span>
+                  <span className="book-cta-text">Book Now</span>
+                  <span className="book-cta-arrow" aria-hidden="true"><i className="fa fa-arrow-right" /></span>
+                </Link>
+              </div>
+            </div>
+            {/* Service 3: Consultancy */}
+            <div className="col-lg-4 col-md-6">
+              <div className="service-item bg-white text-center h-100 p-4 p-xl-5 d-flex flex-column">
+                <h4 className="mb-1">Consultancy</h4>
+                <p className="text-brand-red fw-semibold small mb-3">Mentorship, Training &amp; Capacity Building</p>
+                <p className="mb-4">Mentorship, training and capacity-building sessions for schools, organisations, community groups and sports teams, drawing on our experience in mentorship, life skills and sport for development.</p>
+                <Link className="book-cta" to="/booking?service=consultancy" aria-label="Book Now: Consultancy">
+                  <span className="book-cta-icon" aria-hidden="true"><i className="fas fa-chalkboard-teacher" /></span>
                   <span className="book-cta-text">Book Now</span>
                   <span className="book-cta-arrow" aria-hidden="true"><i className="fa fa-arrow-right" /></span>
                 </Link>

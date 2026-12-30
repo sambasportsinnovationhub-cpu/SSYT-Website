@@ -4,6 +4,23 @@
 // load on demand, so they stay out of the main bundle.
 export const POSTS = [
   {
+    "slug": "dr-abdul-mwasera-colouring-the-world-of-young-people-through-sports",
+    "title": "Dr. Abdul Mwasera: Colouring the World of Young People Through Sports!",
+    "date": "2026-12-30",
+    "modified": "2026-12-30",
+    "minutes": 3,
+    "excerpt": "Servant leadership in action. Public service with purpose. A deliberate investment in the next generation. Leadership is not merely about occupying positions of responsibility; it is about using the influence, opportunities and resources entrusted to us to make a meaningful difference in the lives of others.",
+    "cover": {
+      "src": "/img/blog/dr-abdul-mwasera-colouring-the-world-of-young-people-through-sports/cover.jpg",
+      "w": 1200,
+      "h": 1200,
+      "sm": "/img/blog/dr-abdul-mwasera-colouring-the-world-of-young-people-through-sports/cover-sm.jpg",
+      "sw": 640,
+      "sh": 640,
+      "alt": "Players in yellow and green Dr. Mwasserah Foundation jerseys, seen from behind"
+    }
+  },
+  {
     "slug": "from-the-brink-of-despair-to-madam-boss-the-transformational-journey-of-nsema-hoka",
     "title": "From the Brink of Despair to “Madam Boss”: The Transformational Journey of Nsema Hoka",
     "date": "2025-01-24",

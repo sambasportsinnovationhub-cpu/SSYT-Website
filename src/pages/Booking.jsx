@@ -21,11 +21,17 @@ const SERVICES = [
     title: "Event Documentation",
     text: "Photography, videography, and corporate documentaries to capture your event.",
   },
+  {
+    id: "consultancy",
+    icon: "fa-chalkboard-teacher",
+    title: "Consultancy",
+    text: "Mentorship, training and capacity-building sessions for your school, organisation, group or team.",
+  },
 ];
 
 const STEPS = [
-  { icon: "fa-hand-pointer", title: "Choose a service", text: "Pick Samba Sound, Event Documentation, or both." },
-  { icon: "fa-calendar-alt", title: "Tell us about your event", text: "Date, venue, and roughly how many guests to expect." },
+  { icon: "fa-hand-pointer", title: "Choose a service", text: "Pick Samba Sound, Event Documentation, Consultancy, or more than one." },
+  { icon: "fa-calendar-alt", title: "Tell us about your event or session", text: "Date, venue, and roughly how many guests or participants to expect." },
   { icon: "fa-check-circle", title: "We confirm availability", text: "Bookings are handled on a first-come, first-served basis." },
 ];
 
@@ -55,7 +61,7 @@ function Booking() {
     <div>
       <Seo
         title="Book a Service"
-        description="Request a booking for Samba Sound sound system rental or Event Documentation from SambaSports Youth Trust in Kwale County, Kenya."
+        description="Request a booking for Samba Sound sound system rental, Event Documentation or Consultancy (mentorship, training and capacity building) from SambaSports Youth Trust in Kwale County, Kenya."
         path="/booking"
         noindex
       />
@@ -81,7 +87,7 @@ function Booking() {
             {/* Booking form */}
             <div className="col-lg-8 wow fadeIn" data-wow-delay="0.1s">
               <div className="d-inline-block rounded-pill bg-secondary text-danger py-1 px-3 mb-3">Booking Request</div>
-              <h2 className="display-6 mb-4">Tell Us About Your Event</h2>
+              <h2 className="display-6 mb-4">Tell Us What You Need</h2>
               <div className="bg-brand-cream border-start-4 border-brand-red rounded p-3 mb-4">
                 <p className="mb-0">
                   <i className="fas fa-info-circle text-danger me-2" />
@@ -149,12 +155,12 @@ function Booking() {
                 </div>
 
                 {/* Step 3: event details */}
-                <h3 className="fs-5 mb-3"><span className="text-danger me-2">3.</span>Event details</h3>
+                <h3 className="fs-5 mb-3"><span className="text-danger me-2">3.</span>Event or session details</h3>
                 <div className="row g-3 mb-4">
                   <div className="col-md-6">
                     <div className="form-floating">
-                      <input type="text" className="form-control" id="booking-event-type" name="eventType" placeholder="Event Type" />
-                      <label htmlFor="booking-event-type">Event Type (e.g. wedding)</label>
+                      <input type="text" className="form-control" id="booking-event-type" name="eventType" placeholder="Event or Session Type" />
+                      <label htmlFor="booking-event-type">Event or Session Type</label>
                     </div>
                   </div>
                   <div className="col-md-6">
@@ -165,8 +171,8 @@ function Booking() {
                   </div>
                   <div className="col-md-4">
                     <div className="form-floating">
-                      <input type="date" className="form-control" id="booking-date" name="date" placeholder="Event Date" />
-                      <label htmlFor="booking-date">Event Date</label>
+                      <input type="date" className="form-control" id="booking-date" name="date" placeholder="Date" />
+                      <label htmlFor="booking-date">Date</label>
                     </div>
                   </div>
                   <div className="col-md-4">
@@ -177,8 +183,8 @@ function Booking() {
                   </div>
                   <div className="col-md-4">
                     <div className="form-floating">
-                      <input type="number" min="1" className="form-control" id="booking-guests" name="guests" placeholder="Expected Guests" />
-                      <label htmlFor="booking-guests">Expected Guests</label>
+                      <input type="number" min="1" className="form-control" id="booking-guests" name="guests" placeholder="Expected Guests or Participants" />
+                      <label htmlFor="booking-guests">Guests / Participants</label>
                     </div>
                   </div>
                   <div className="col-12">

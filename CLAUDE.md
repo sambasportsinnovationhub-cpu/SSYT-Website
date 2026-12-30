@@ -50,8 +50,9 @@ again.
   them. If you add a new department/project/page route, add it to the
   Footer's link lists and, if appropriate, to Programs.jsx — don't let a
   route become orphaned (unreachable from any in-app link).
-- **All six department pages and all five project pages are `ComingSoon`
-  placeholders** (since 2026-12-29). The user had the Sports, Media and Digital
+- **Five of the six department pages and all five project pages are `ComingSoon`
+  placeholders** (since 2026-12-29). The exception is Gender & Special
+  Programs, which has real content since 2026-12-30 (see its own section below). The user had the Sports, Media and Digital
   Innovation content removed, because the real details are still to come from
   the organisation's admin. They're noindex and kept out of `sitemap.xml` and
   `llms.txt`. When the admin supplies a page's content, build it from that
@@ -105,8 +106,10 @@ again.
 
 ## Services & booking (updated 2026-12-23)
 
-- `/service` (`src/pages/Service.jsx`) offers exactly **two** services:
-  **Samba Sound** and **Event Documentation**. Events Hire & Catering was
+- `/service` (`src/pages/Service.jsx`) offers exactly **three** services:
+  **Samba Sound**, **Event Documentation** and **Consultancy** (mentorship,
+  training and capacity building; added 2026-12-30 at the user's request,
+  `?service=consultancy`). The booking form's wording covers both events and sessions. Events Hire & Catering was
   removed on purpose, so don't bring it back. The two cards are deliberately
   identical in layout, with **no logo/image in either card** (the Samba
   Sound card logo was removed so it matches Event Documentation). The Samba
@@ -325,7 +328,7 @@ again.
 
 ## Blog (added 2026-12-28)
 
-- `/blog` (`src/pages/Blog.jsx`) lists 113 posts, 12 per page (`?page=`),
+- `/blog` (`src/pages/Blog.jsx`) lists 114 posts, 12 per page (`?page=`),
   with the newest shown large on page 1. The search box and year filter
   were removed at the user's request (2026-12-28); don't add them back. `/blog/:slug`
   (`src/pages/BlogPost.jsx`) shows a whole post; it's the "Read More"
@@ -365,6 +368,11 @@ again.
   - Never link or serve the .docx itself.
   - The document's other eleven stories were already old blog posts, so they
     were not added again.
+- The newest post, "Dr. Abdul Mwasera: Colouring the World of Young People
+  Through Sports!" (2026-12-30), is the first written for this site, not
+  imported. Its 16 photos and cover come from `public/img1/Dr/` (47 supplied;
+  near-duplicates left out), in `public/img/blog/<slug>/`. The kits and watermark
+  spell the name "Mwasserah"; the post text keeps the organisation's "Mwasera".
 - One post ("NGOs and residents launch campaign to save Diani Beach...")
   reproduces a The Star newspaper article, as the old site did.
 
@@ -401,6 +409,40 @@ again.
   document is revised, render it under a new folder name or file names,
   because `/publications/*.jpg` is cached for 7 days.
 
+## Gender & Special Programs (added 2026-12-30)
+
+- `/departments/gender-special-programs` is a real, indexable page with one
+  section per project, in this order: **EmProtect+** (`#emprotect`, child
+  protection, Mombasa, with Terre des Hommes Netherlands) and **Sport Coach+**
+  (`#sport-coach-plus`, mental health through sport, Kakuma and Nairobi,
+  funded by the Olympic Refuge Foundation).
+- All the content is in `src/data/genderPrograms.js` (`GENDER_PROJECTS`). The
+  text is the organisation's own write-up, word for word. Only obvious typos were fixed,
+  and each fix is noted inline: "Centre Fro" became "Centre for", "MHPPS" became "MHPSS",
+  and "Mohamed Meachausa, ED" became Mohamed Mwachausa, Executive Director, as in
+  `team.js`. Stat cards and short labels are layout only.
+  Don't add figures or claims the write-up doesn't contain.
+- Every block on the page (context, milestones, outcomes, partners, video,
+  next phase, vision, contact) renders only when the project has that data.
+  To add a project, add an entry with the fields it has. Don't fill gaps with
+  invented copy.
+- Sport Coach+'s partners (ORF, Kenya Red Cross, NOCK, CHJS, the MHPSS Hub) are
+  listed on this page only. They were **not** added to `src/data/partners.js`;
+  that list changes only on the organisation's word.
+- Photos: `public/img/programs/<slug>/NN.jpg` (1600px, q 0.8) and `NN-sm.jpg`
+  (640px), plus `hero.jpg` and `hero-800.jpg`. They come from `public/img1/EmProtect+/`
+  (44 of 51) and `public/img1/Sport Coach+ Project/` (34 of 42). Near-duplicates were
+  left out, and the hero photo is not repeated in the gallery. The gallery
+  shows 12 photos, then "Show all", and uses the shared
+  `src/components/PhotoLightbox.jsx`, which the event galleries also use.
+- **Video**: `public/video/sport-coach-plus-training.mp4` is the organisation's
+  file, copied **unchanged** (848×478, 2:37, 33.6 MB; H.264, with the index at
+  the front, so it streams). The user asked for it in high quality. 848×478 is
+  the file's full resolution, because WhatsApp compressed it, so don't
+  re-encode or upscale it. If a higher-resolution original turns up, replace the
+  file under a new name. It's a native `<video>` with `preload="none"` and a
+  poster, so nothing downloads until play. `/video/` has a 7-day cache header.
+
 ## Partners (added 2026-12-29)
 
 - `src/data/partners.js` holds the organization's own partner list (supplied
@@ -408,6 +450,14 @@ again.
   Authorities, UN Bodies, International Partners, Corporates, National and
   Local Civil Society, Media, and Creatives & Arts. Add or remove partners
   only there, and only on the organization's word.
+- **Networks & Affiliations** (added 2026-12-30): a section on `/partners`, fed by
+  `src/data/affiliations.js`, that lists bodies SambaSports **belongs to**. These are
+  not partners: the IGAD civil society network, the psychosocial pillar of the Kwale
+  County Action Plan against Violent Extremism, the County Law Enforcement Pillar,
+  the Kwale Main Prison discharge board, and a youth peacebuilding consortium in
+  Tanzania and Mozambique. Every item comes from the Strategic Plan and links to its
+  page there. **Registration bodies aren't listed yet**: no document on file says
+  where the organisation is registered. Add them only from the organisation.
 - `/partners` (`src/pages/Partners.jsx`) lists every group, with jump links,
   and ends with a "Partner With Us" link to `/get-involved/partner`. It is no longer
   a ComingSoon placeholder, so it is in `sitemap.xml` and `llms.txt`.
@@ -469,7 +519,7 @@ centrally — don't index near-duplicate placeholder pages.
   It also sets `Cache-Control`:
   - `/static/` and `/fonts/`: one year, immutable (their file names are
     versioned or hashed);
-  - `/img/`, the Strategic Plan page images and `/publications/` pages: 7 days. **When you replace
+  - `/img/`, the Strategic Plan page images, `/publications/` pages and `/video/`: 7 days. **When you replace
     an image, give it a new file name**, or some visitors will see the old
     one for up to a week.
   `'unsafe-inline'` is required in both `script-src` (the GA4 inline config
