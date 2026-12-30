@@ -23,13 +23,13 @@
 
     <!-- The Home hero photo is the largest thing on the first screen (the
          LCP element). React only renders it after the JS bundle runs, so ask
-         for it now, on the Home page only, at high priority. Keep the URLs in
-         step with the first hero slide in src/pages/Home.jsx. -->
+         for it now, on the Home page only, at high priority. Keep the URL in
+         step with the first hero publication in src/data/publications.js. -->
     <script>
       if (location.pathname === "/") {
         var l = document.createElement("link");
         l.rel = "preload"; l.as = "image"; l.setAttribute("fetchpriority", "high");
-        l.href = "/img/hero-care-deeply-protect-every-child.webp";
+        l.href = "/img/publications/newsletter-home-of-wellness-and-mentorship-cover.webp";
         document.head.appendChild(l);
       }
     </script>

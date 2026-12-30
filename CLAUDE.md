@@ -73,7 +73,7 @@ again.
 - **One data source**: `src/data/team.js` holds two arrays.
   - `LEADERSHIP`: Anastasia Musili (Patron), Mohamed Mwachausa Hsc, Khakim
     Mwatondo, Omar Mwandaro, Cephas Juma.
-  - `TEAM`: ten people, in a set order.
+  - `TEAM`: eleven people, in a set order.
 
   Array order is display order. Edit people there, never inline in a page.
 - **Shared components**: `TeamMemberCard` renders each card and
@@ -99,9 +99,9 @@ again.
 - Person photos are face-centred 256×256 square crops named
   `public/img/team-<name>.jpg`, made from the originals in `public/img1/TEAM/`.
   For a new person, crop the same way and check the round avatar before
-  committing. Ali Mabavu's avatar is cropped from `public/img1/TEAM/Mabavu.jpg` (changed
-  2026-12-29, replacing the crop from `Ali Mabavu.jpg`). Exceptions: Khakim's and Omar's photos are still the older
-  `khakim mwatondo.jpg` and `omar mwandaro.jpg`.
+  committing. Ali Mabavu's avatar is `team-ali-mabavu-2.jpg`, cropped from `public/img1/TEAM/Ali Mabavu.jpg` (user's choice,
+  2026-12-30; it replaced a crop of the tighter close-up `Mabavu.jpg`). Salim Malumbo's is `team-salim-malumbo-2.jpg`, from `Malumbo.jpg` (2026-12-30). Khakim Mwatondo's is cropped from `UNCO.jpg` and Swabri Mshindo's (Head of Digital and Innovations Hub, added 2026-12-30) from `Swabri.jpg`. Exception: Omar's photo is still the older
+  `omar mwandaro.jpg`.
 
 ## Services & booking (updated 2026-12-23)
 
@@ -256,8 +256,8 @@ again.
 
 - **Bank details**: the organization's donation account is in
   `src/data/bankDetails.js` (Equity Bank, account name SAMBASPORTS YOUTH
-  AGENDA CENTER, KES). The screenshot the user supplied cut the name off at
-  "CE"; they confirmed it stands for "Center". Change these only on the
+  AGENDA CBO, KES). The name was first set as "... CENTER"; the user
+  corrected it to "CBO" on 2026-12-30. Change these only on the
   organization's instruction, and only in that file.
 - `src/components/BankDetails.jsx` renders them, with copy buttons. It sits
   in **every "support us" section**: the Donate page, the About CTA, the
@@ -368,6 +368,39 @@ again.
 - One post ("NGOs and residents launch campaign to save Diani Beach...")
   reproduces a The Star newspaper article, as the old site did.
 
+## Publications & Home hero (added 2026-12-30)
+
+- `src/data/publications.js` lists four documents the organisation supplied
+  (PDFs in `public/img1/Reports/New/`, never served):
+  1. Newsletter – Home of Wellness and Mentorship (20 pages)
+  2. Updated July News – Global Evidence That Sports for Peace Works (32)
+  3. Diani Beach Zero Plastic Festival 2027 (concept note, 12, landscape)
+  4. Samba Quarterly Edition – Mr. & Mrs. Samba 2027 (52)
+
+  The titles are the user's exact wording; don't change them. Summaries and
+  contents come from the documents. Contents page numbers are PDF page
+  numbers, checked against each page's text (the printed numbers in the
+  newsletter's own contents list don't match).
+- **Home hero**: the old "Coloring The World Of Young People" and "Agency For
+  Change" slides were replaced by one slide per publication with
+  `hero: true` (the first three). The Samba Quarterly is `hero: false` on
+  purpose; keep it off the Home page. Each slide shows the cover as a tilted
+  document over a blurred copy of itself, with "Read More" to the reader.
+  The first slide's title is the page's only `<h1>`.
+- **Blog**: page 1 has a "Newsletters & Publications" band (`#publications`)
+  between the news list and Stories of Change, with a card per document.
+- **Reader**: `/publications/<slug>` (`src/pages/Publication.jsx`), built
+  like the Strategic Plan reader: page images, contents jump list, `?page=N`,
+  no download, right-click off. Pages are
+  `public/publications/<slug>/page-NN.jpg` (pdf.js in a browser canvas, 1100px
+  wide or 1430px for landscape, JPEG q 0.72). Covers are
+  `public/img/publications/<slug>-cover.webp` plus a half-size copy.
+- To add a document: render its pages the same way, add an entry (with
+  real `pages`, `pageWidth`/`pageHeight`, cover sizes, alt text and
+  contents), then add the route to `sitemap.xml` and `llms.txt`. If a
+  document is revised, render it under a new folder name or file names,
+  because `/publications/*.jpg` is cached for 7 days.
+
 ## Partners (added 2026-12-29)
 
 - `src/data/partners.js` holds the organization's own partner list (supplied
@@ -436,7 +469,7 @@ centrally — don't index near-duplicate placeholder pages.
   It also sets `Cache-Control`:
   - `/static/` and `/fonts/`: one year, immutable (their file names are
     versioned or hashed);
-  - `/img/` and the Strategic Plan page images: 7 days. **When you replace
+  - `/img/`, the Strategic Plan page images and `/publications/` pages: 7 days. **When you replace
     an image, give it a new file name**, or some visitors will see the old
     one for up to a week.
   `'unsafe-inline'` is required in both `script-src` (the GA4 inline config
@@ -543,10 +576,11 @@ problems that were fixed on purpose:
     icons used in `src/`. **After adding or removing an `fa-*` icon, run
     `npm run icons`**, or the new icon renders blank. The script stops with
     an error if a name isn't a real FA 5.10 icon.
-  - **Hero (LCP) image.** It's `hero-care-deeply-protect-every-child.webp`
+  - **Hero (LCP) image.** It's the first hero publication's cover,
+    `img/publications/newsletter-home-of-wellness-and-mentorship-cover.webp`,
     with `fetchPriority="high"`, preloaded on `/` only by the inline
-    script in `index.html`. If you change the first hero slide, change that
-    URL too.
+    script in `index.html`. If the first `hero: true` publication changes,
+    change that URL too.
   - **Images are WebP** where it saves weight: logo, heroes and the Who We
     Are photos. Those also carry `srcSet`/`sizes` with smaller copies
     (`-200`, `-380`, `-560` suffixes).

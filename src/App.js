@@ -18,6 +18,7 @@ const Team = lazy(() => import("./pages/Team"));
 const Testimonial = lazy(() => import("./pages/Testimonial"));
 const Events = lazy(() => import("./pages/Events"));
 const EventGallery = lazy(() => import("./pages/EventGallery"));
+const Publication = lazy(() => import("./pages/Publication"));
 const Partners = lazy(() => import("./pages/Partners"));
 const Blog = lazy(() => import("./pages/Blog"));
 const GetInvolved = lazy(() => import("./pages/GetInvolved"));
@@ -59,6 +60,7 @@ function App() {
           <Route path="/testimonial" element={<Testimonial />} />
           <Route path="/events" element={<Events />} />
           <Route path="/events/:slug" element={<EventGallery />} />
+          <Route path="/publications/:slug" element={<Publication />} />
           <Route path="/partners" element={<Partners />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/get-involved" element={<GetInvolved />} />

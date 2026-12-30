@@ -259,7 +259,7 @@ function Terms() {
                 </li>
                 <li>
                   <strong>Donations.</strong> You can support our work by bank transfer to our Equity Bank
-                  account, in the name of SambaSports Youth Agenda Center. The full details are on our{" "}
+                  account, in the name of SambaSports Youth Agenda CBO. The full details are on our{" "}
                   <Link to="/donate">Donate</Link> page. The website shows these details but does not collect
                   or process any payment. Please check that the account name matches before you send money,
                   and contact us if anyone gives you different account details in our name.

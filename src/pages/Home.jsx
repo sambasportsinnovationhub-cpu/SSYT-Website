@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import useOwlCarousel from "../hooks/useOwlCarousel";
 import useBootstrapCarousel from "../hooks/useBootstrapCarousel";
 import Seo from "../components/Seo";
+import { HERO_PUBLICATIONS, coverSrc, publicationPath } from "../data/publications";
 import { ORGANIZATION, WEBSITE } from "../lib/structuredData";
 import TestimonialItems from "../components/TestimonialItems";
 import LeadershipGrid from "../components/LeadershipGrid";
@@ -66,46 +67,54 @@ function Home() {
       <div className="container-fluid p-0 mb-5">
         <div id="header-carousel" ref={headerCarouselRef} className="carousel slide" data-bs-ride="carousel">
           <div className="carousel-inner">
-            <div className="carousel-item active">
-              <img className="w-100" fetchPriority="high" src="/img/hero-care-deeply-protect-every-child.webp" width="1280" height="800" style={{ objectPosition: 'center 40%' }} alt="Smiling boy in a SambaSports jersey carrying a 'Care Deeply, Protect Every Child' placard, leading a line of young players" />
-              <div className="carousel-caption">
-                <div className="container">
-                  <div className="row justify-content-center">
-                    <div className="col-lg-7 pt-5">
-                      <h1 className="display-4 text-white mb-3 animated slideInDown">Coloring The World Of Young People</h1>
-                      <p className="fs-5 text-white-50 mb-5 animated slideInDown">We help young people discover their potential through sports and community development.</p>
-                      <Link className="hero-cta animated slideInDown" to="/about">
-                        <span>Learn More<span className="visually-hidden"> about SambaSports Youth Trust</span></span>
-                        <span className="hero-cta-badge" aria-hidden="true">
-                          <i className="fa fa-arrow-right" />
-                          <i className="fa fa-arrow-right" />
-                        </span>
-                      </Link>
+            {/* One slide per publication with hero: true (src/data/publications.js).
+                The cover is shown as a document over a blurred copy of itself;
+                both use the same file, so it downloads once. The first slide's
+                cover is the LCP image and is preloaded in public/index.html. */}
+            {HERO_PUBLICATIONS.map((p, i) => {
+              const Title = i === 0 ? "h1" : "h2";
+              return (
+                <div className={`carousel-item pub-slide${i === 0 ? " active" : ""}`} key={p.slug}>
+                  <img
+                    className="pub-slide-bg"
+                    src={coverSrc(p)}
+                    width={p.cover.w}
+                    height={p.cover.h}
+                    alt=""
+                    aria-hidden="true"
+                    {...(i === 0 ? { fetchPriority: "high" } : { loading: "lazy" })}
+                  />
+                  <div className="carousel-caption">
+                    <div className="container">
+                      <div className="pub-slide-grid">
+                        <div className="pub-slide-text">
+                          <span className="pub-eyebrow pub-eyebrow-light"><i className="fas fa-book-open" aria-hidden="true" />{p.kind}</span>
+                          <Title className="pub-slide-title text-white animated slideInDown">{p.title}</Title>
+                          <p className="pub-slide-summary animated slideInDown">{p.summary}</p>
+                          <Link className="hero-cta animated slideInDown" to={publicationPath(p)}>
+                            <span>Read More<span className="visually-hidden">: {p.title}</span></span>
+                            <span className="hero-cta-badge" aria-hidden="true">
+                              <i className="fa fa-arrow-right" />
+                              <i className="fa fa-arrow-right" />
+                            </span>
+                          </Link>
+                        </div>
+                        <div className="pub-slide-cover-wrap">
+                          <img
+                            className={`pub-slide-cover${p.landscape ? " is-landscape" : ""}`}
+                            src={coverSrc(p)}
+                            width={p.cover.w}
+                            height={p.cover.h}
+                            alt={p.coverAlt}
+                            {...(i === 0 ? { fetchPriority: "high" } : { loading: "lazy" })}
+                          />
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </div>
-            <div className="carousel-item">
-              <img loading="lazy" className="w-100" src="/img/hero-mr-ms-samba-leadership-team.webp" width="1920" height="1009" style={{ objectPosition: 'center 20%' }} alt="Young leaders and SambaSports team members in Mr & Ms Samba 2026 T-shirts, standing behind a meeting table with Kenyan flags" />
-              <div className="carousel-caption">
-                <div className="container">
-                  <div className="row justify-content-center">
-                    <div className="col-lg-7 pt-5">
-                      <h2 className="display-4 text-white mb-3 animated slideInDown">Agency For Change</h2>
-                      <p className="fs-5 text-white-50 mb-5 animated slideInDown">Together we can create lasting change for young people.</p>
-                      <Link className="hero-cta animated slideInDown" to="/about">
-                        <span>Learn More<span className="visually-hidden"> about SambaSports Youth Trust</span></span>
-                        <span className="hero-cta-badge" aria-hidden="true">
-                          <i className="fa fa-arrow-right" />
-                          <i className="fa fa-arrow-right" />
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
           <button className="carousel-control-prev" type="button" data-bs-target="#header-carousel" data-bs-slide="prev">
             <span className="carousel-control-prev-icon" aria-hidden="true" />

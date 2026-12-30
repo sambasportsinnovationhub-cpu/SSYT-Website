@@ -10,7 +10,7 @@
 export const LEADERSHIP = [
   { img: "team-anastasia-musili.jpg", name: "ANASTASIA MUSILI", role: "PATRON" },
   { img: "team-mohamed-mwachausa.jpg", name: "MOHAMED MWACHAUSA Hsc", role: "EXECUTIVE DIRECTOR" },
-  { img: "khakim mwatondo.jpg", name: "KHAKIM MWATONDO", role: "DEPUTY EXECUTIVE DIRECTOR" },
+  { img: "team-khakim-mwatondo.jpg", name: "KHAKIM MWATONDO", role: "DEPUTY EXECUTIVE DIRECTOR" },
   { img: "omar mwandaro.jpg", name: "OMAR MWANDARO", role: "FINANCE MANAGER" },
   { img: "team-cephas-juma.jpg", name: "CEPHAS JUMA", role: "PROGRAMS COORDINATOR" },
 ];
@@ -18,13 +18,14 @@ export const LEADERSHIP = [
 // Shown with gold roles on /team.
 export const TEAM = [
   { img: "team-mwanaisha-kuwania.jpg", name: "MWANAISHA KUWANIA", role: "HEAD OF GENDER, SRHR AND SPECIAL PROGRAMS" },
-  { img: "team-salim-malumbo.jpg", name: "SALIM MALUMBO", role: "HEAD OF MONITORING & EVALUATION" },
+  { img: "team-salim-malumbo-2.jpg", name: "SALIM MALUMBO", role: "HEAD OF MONITORING & EVALUATION" },
   { img: "team-mahmoud-ali-markthur.jpg", name: "MAHMOUD ALI MARKTHUR", role: "HEAD OF WELFARE DEPARTMENT" },
   { img: "team-biasha-said.jpg", name: "BIASHA SAID", role: "HEAD OF SAFEGUARDING DEPARTMENT" },
   { img: "team-juma-ali.jpg", name: "JUMA ALI (BABU G)", role: "HEAD OF CREATIVE ARTS" },
   { img: "team-amina-chombo.jpg", name: "AMINA CHOMBO", role: "HEAD OF MEDIA DEPARTMENT" },
   { img: "team-bakari-bugu-bakari.jpg", name: "BAKARI BUGU BAKARI", role: "HEAD OF SPORTS DEPARTMENT" },
-  { img: "team-ali-mabavu.jpg", name: "ALI MABAVU", role: "PROJECT OFFICER" },
+  { img: "team-swabri-mshindo.jpg", name: "SWABRI MSHINDO", role: "HEAD OF DIGITAL AND INNOVATIONS HUB" },
+  { img: "team-ali-mabavu-2.jpg", name: "ALI MABAVU", role: "PROJECT OFFICER" },
   { img: "team-linah-kakuphi.jpg", name: "LINAH KAKUPHI", role: "MENTOR | PSYCHOLOGIST" },
   { img: "team-lilian-madonye.jpg", name: "LILIAN MADONYE", role: "MENTOR | PSYCHOLOGIST" },
 ];

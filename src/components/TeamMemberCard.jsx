@@ -20,11 +20,11 @@ function TeamMemberCard({ member, variant = "leadership" }) {
           className={`team-avatar ${isTeam ? "team-avatar-gold" : ""} rounded-circle mx-auto mb-3`}
           src={`/img/${member.img}`}
           srcSet={avatarSrcSet(member.img)}
-          sizes="64px"
+          sizes="96px"
           alt={`${member.name}, ${member.role}`}
-          width={64}
-          height={64}
-          style={{ width: 64, height: 64, objectFit: "cover" }}
+          width={96}
+          height={96}
+          style={{ width: 96, height: 96, objectFit: "cover" }}
         />
         {/* h3 styled as h5: the cards sit under a section h2, and skipping
             straight to h5 breaks the heading order screen readers rely on.

@@ -4,6 +4,7 @@ import Seo from "../components/Seo";
 import StoryCard from "../components/StoryCard";
 import { POSTS, formatPostDate } from "../data/blog";
 import { STORIES } from "../data/stories";
+import { PUBLICATIONS, publicationPath, coverSrc, coverSrcSet } from "../data/publications";
 
 const PER_PAGE = 12;
 
@@ -50,12 +51,13 @@ function Blog() {
   const featured = page === 1 ? slice[0] : null;
   const pagePosts = featured ? slice.slice(1) : slice;
 
-  // Story pages link back to /blog#stories-of-change. Layout scrolls to the
-  // top on every route change after this effect runs, so wait a frame.
+  // Story and publication pages link back to /blog#stories-of-change and
+  // /blog#publications. Layout scrolls to the top on every route change after
+  // this effect runs, so wait a frame.
   useEffect(() => {
-    if (hash !== "#stories-of-change") return undefined;
+    if (hash !== "#stories-of-change" && hash !== "#publications") return undefined;
     const id = requestAnimationFrame(() => {
-      const el = document.getElementById("stories-of-change");
+      const el = document.getElementById(hash.slice(1));
       if (el) el.scrollIntoView({ behavior: "instant", block: "start" });
     });
     return () => cancelAnimationFrame(id);
@@ -166,6 +168,47 @@ function Blog() {
           )}
         </div>
       </div>
+
+      {page === 1 && (
+        <section id="publications" className="pub-band" aria-labelledby="publications-heading">
+          <div className="container">
+            <div className="text-center mx-auto mb-5" style={{ maxWidth: 680 }}>
+              <span className="pub-eyebrow mb-3"><i className="fas fa-book-open" aria-hidden="true" />Newsletters &amp; Publications</span>
+              <h2 id="publications-heading" className="display-6 mb-3">Read Our Latest Publications</h2>
+              <p className="mb-0">Our newsletters, magazine and concept notes, page by page. Open any of them to read it right here on the site.</p>
+            </div>
+            <div className="row g-4">
+              {PUBLICATIONS.map((p) => (
+                <div className="col-sm-6 col-lg-3" key={p.slug}>
+                  <article className="pub-card h-100">
+                    <Link to={publicationPath(p)} className="pub-card-cover" tabIndex={-1} aria-hidden="true">
+                      <img
+                        src={coverSrc(p, true)}
+                        srcSet={coverSrcSet(p)}
+                        sizes="(min-width: 992px) 260px, (min-width: 576px) 45vw, 90vw"
+                        width={p.cover.sm}
+                        height={p.cover.smh}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </Link>
+                    <div className="pub-card-body">
+                      <p className="pub-card-meta"><span>{p.kind}</span><span>{p.pages} pages</span></p>
+                      <h3 className="pub-card-title"><Link to={publicationPath(p)}>{p.title}</Link></h3>
+                      <p className="pub-card-summary">{p.summary}</p>
+                      <Link to={publicationPath(p)} className="blog-read-more mt-auto">
+                        Read More <i className="fas fa-arrow-right" aria-hidden="true" />
+                        <span className="visually-hidden">: {p.title}</span>
+                      </Link>
+                    </div>
+                  </article>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {page === 1 && (
         <section id="stories-of-change" className="stories-band" aria-labelledby="stories-heading">

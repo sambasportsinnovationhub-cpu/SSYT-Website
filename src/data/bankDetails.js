@@ -3,7 +3,7 @@
 // (Donate, About, Events, Programs) via src/components/BankDetails.jsx.
 // Change them only on instruction from the organization, and only here.
 export const BANK_DETAILS = [
-  { label: "Account Name", value: "SAMBASPORTS YOUTH AGENDA CENTER", copy: true },
+  { label: "Account Name", value: "SAMBASPORTS YOUTH AGENDA CBO", copy: true },
   { label: "Bank", value: "Equity Bank" },
   { label: "Account Number / IBAN", value: "1580284277184", copy: true, mono: true },
   { label: "SWIFT Code", value: "EQBLKENA", copy: true, mono: true },
