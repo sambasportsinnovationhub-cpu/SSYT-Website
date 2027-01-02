@@ -29,6 +29,8 @@ const Contact = lazy(() => import("./pages/Contact"));
 const Terms = lazy(() => import("./pages/Terms"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+// Temporary New Year message; expires on its own (src/lib/transition.js).
+const Transition = lazy(() => import("./pages/Transition"));
 
 const Admin = lazy(() => import("./pages/departments/Admin"));
 const Sports = lazy(() => import("./pages/departments/Sports"));
@@ -70,6 +72,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/transition-2026-2027" element={<Transition />} />
 
           <Route path="/departments/admin" element={<Admin />} />
           <Route path="/departments/sports" element={<Sports />} />

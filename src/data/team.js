@@ -5,10 +5,12 @@
 // `img` is relative to /public/img. Photos are face-centred 256x256 crops
 // made from the originals in public/img1/TEAM (see CLAUDE.md).
 
-// Shown with red roles. The first entry (the Patron) sits on its own row
-// above the executive team.
+// Shown with red roles. Entries marked `ownRow` each sit on their own centred
+// row (the Patron, then the Senior Strategic Partnerships Advisor), above the
+// executive team.
 export const LEADERSHIP = [
-  { img: "team-anastasia-musili.jpg", name: "ANASTASIA MUSILI", role: "PATRON" },
+  { img: "team-anastasia-musili.jpg", name: "ANASTASIA MUSILI", role: "PATRON", ownRow: true },
+  { img: "team-juma-mwatsefu.jpg", name: "JUMA MWATSEFU", role: "SENIOR STRATEGIC PARTNERSHIPS ADVISOR", ownRow: true },
   { img: "team-mohamed-mwachausa.jpg", name: "MOHAMED MWACHAUSA Hsc", role: "EXECUTIVE DIRECTOR" },
   { img: "team-khakim-mwatondo.jpg", name: "KHAKIM MWATONDO", role: "DEPUTY EXECUTIVE DIRECTOR" },
   { img: "omar mwandaro.jpg", name: "OMAR MWANDARO", role: "FINANCE MANAGER" },

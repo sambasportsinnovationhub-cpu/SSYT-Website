@@ -50,9 +50,10 @@ again.
   them. If you add a new department/project/page route, add it to the
   Footer's link lists and, if appropriate, to Programs.jsx — don't let a
   route become orphaned (unreachable from any in-app link).
-- **Five of the six department pages and all five project pages are `ComingSoon`
-  placeholders** (since 2026-12-29). The exception is Gender & Special
-  Programs, which has real content since 2026-12-30 (see its own section below). The user had the Sports, Media and Digital
+- **Five of the six department pages and four of the five project pages are `ComingSoon`
+  placeholders** (since 2026-12-29). The exceptions are Gender & Special
+  Programs (real content since 2026-12-30) and Shared Futures (since
+  2027-01-02); see their own sections below. The user had the Sports, Media and Digital
   Innovation content removed, because the real details are still to come from
   the organisation's admin. They're noindex and kept out of `sitemap.xml` and
   `llms.txt`. When the admin supplies a page's content, build it from that
@@ -72,8 +73,12 @@ again.
 ## Leadership & team (updated 2026-12-23)
 
 - **One data source**: `src/data/team.js` holds two arrays.
-  - `LEADERSHIP`: Anastasia Musili (Patron), Mohamed Mwachausa Hsc, Khakim
-    Mwatondo, Omar Mwandaro, Cephas Juma.
+  - `LEADERSHIP`: Anastasia Musili (Patron), Juma Mwatsefu (Senior Strategic
+    Partnerships Advisor, added 2027-01-02, photo cropped from
+    `img1/TEAM/Juma Mwatsefu.jpg`), Mohamed Mwachausa Hsc, Khakim
+    Mwatondo, Omar Mwandaro, Cephas Juma. Entries with `ownRow: true` (the
+    Patron, then Juma Mwatsefu) each get their own centred row above the
+    four-person executive row.
   - `TEAM`: eleven people, in a set order.
 
   Array order is display order. Edit people there, never inline in a page.
@@ -442,6 +447,74 @@ again.
   re-encode or upscale it. If a higher-resolution original turns up, replace the
   file under a new name. It's a native `<video>` with `preload="none"` and a
   poster, so nothing downloads until play. `/video/` has a 7-day cache header.
+
+## Shared Futures project (added 2027-01-02)
+
+- `/projects/shared-futures` is a real, indexable page (in `sitemap.xml` and `llms.txt`).
+  All its content is in `src/data/sharedFutures.js`: the organisation's write-up, word for
+  word. The two small fixes and the one merged repeat are noted at the top of that file.
+  Don't add figures or claims it doesn't contain.
+- It uses the shared `src/components/ProjectSection.jsx`, which the Gender & Special Programs
+  page also uses. Optional fields added for it:
+  - `milestoneGroups`: cards grouped under h4 headings; each milestone has a `group`;
+  - an activity `title`;
+  - milestone `prefix`;
+  - `related`: cards linking to earlier blog posts about the project.
+  Partner `role` and `context.answer` are now optional too. Every block still renders only
+  when the data exists.
+- Photos: `public/img/programs/shared-futures/` (hero plus 38). They were picked only from the
+  photos added to `img1/Shared Futures/` on 2027-01-02, with near-duplicates dropped. A
+  microwave and a sewing-machine handover shot were left out because they're already on the
+  transition page (y33, y34).
+- The project's partners (Cordaid and others) were **not** added to `partners.js`.
+- The transition page's 2026 milestone quotes "145 Maskani youth engaged" (2026 only). The
+  project page's 475 is the project total. Both are the organisation's own figures.
+
+## New Year message, 2026 → 2027 (TEMPORARY, added 2027-01-02)
+
+- The ED's "Diani Mega Fest: Playing for Hope, Love and Social Cohesion"
+  message, shown as a popup plus a page at `/transition-2026-2027`. It is
+  meant to be temporary: it **expires on 2027-05-02**, four months after it
+  was posted (`TRANSITION_EXPIRES` in `src/lib/transition.js`). From then on
+  the popup stops and the page renders NotFound, with no deploy needed.
+- There are **two ED write-ups**: "Diani Mega Fest: Playing for Hope…" and
+  the longer "From Play to Purpose: Celebrating a Year of Impact…", which
+  covers the 2026 milestones, the 2027 election-year peace message and a call
+  to action. The page **merges them word for word without repeating**
+  anything: where they overlap, write-up 1's wording is used once. The
+  skipped overlaps and the few typo fixes are listed at the top of the data
+  file. The milestone stat chips only quote figures from that milestone's own text.
+- Photos: 14 Fun Day photos (`01`–`14`) plus 44 year photos (`y01`–`y44`,
+  "More Moments From Our Work"). All were picked from the same folder, with
+  duplicates dropped by image fingerprint and photos already in the EmProtect+
+  gallery left out. The year photos aren't dated on the page, because some
+  (e.g. a 2025 pageant banner) may not be from 2026.
+- Text in `src/data/transition.js` (user's rule, updated 2027-01-02): the
+  **page carries the ED's write-ups word for word**, in order. Only the
+  all-caps title is set in title case; card titles, chips and the fact row
+  are layout labels. The **popup is a short paraphrased summary** (`popup`).
+  It opens with "Happy New Year!" beside the logo, with no organisation name
+  shown, and lists several things that happened, not just the Fun Day. It uses
+  only facts from the write-up (30/31 Dec 2026, Ukunda Show Grounds, about
+  300 young people, organised by the Network of Diani Zone Churches with
+  Kwale County Government and local business support). Photos: `public/img/transition-2027/` (14 plus hero), from
+  `img1/2026 - 2027 Transition`.
+- The popup (`src/components/TransitionMessage.jsx`, lazy-loaded from
+  `Layout.jsx`) is a **modal** in the middle of the screen, rendered into
+  `document.body` over a blurred backdrop (updated 2027-01-02 at the user's
+  request). While it's open the page can't scroll and `#root` is `inert`;
+  the visitor must press X (or Esc) or Read More. It arrives like a chat
+  message, with "typing" dots first.
+- **When it shows** (user's rule): only when a visit starts at `/` (someone
+  types the domain), once per visit. After it's closed or read, it doesn't
+  return while they browse. It shows again on their next visit, meaning a
+  fresh load of `/`. A visit that starts on any other page never shows it.
+  This lives in memory only (`transitionPopupDue` in `src/lib/transition.js`).
+  Nothing is stored in the browser, so the Terms need no mention of it.
+- The page is `noindex` and deliberately **not** in `sitemap.xml` or
+  `llms.txt`. To remove the feature fully after it expires, follow the list
+  in `src/lib/transition.js` and delete the "New Year message" block in
+  `theme.css`.
 
 ## Partners (added 2026-12-29)
 

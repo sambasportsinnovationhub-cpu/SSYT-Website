@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
@@ -7,6 +7,12 @@ import BackToTop from "./BackToTop";
 import RouteErrorBoundary from "./RouteErrorBoundary";
 import Analytics from "./Analytics";
 import { pageview } from "../lib/analytics";
+import { markTransitionHandled, transitionPopupDue } from "../lib/transition";
+
+// The temporary New Year message popup. Loaded on demand, and only when it is
+// due (a visit that starts at "/", once per visit), so it adds nothing to the
+// main bundle.
+const TransitionMessage = lazy(() => import("./TransitionMessage"));
 // One shared WOW instance for the app's lifetime. Bundling wowjs through
 // webpack breaks its MutationObserver-based live-DOM-watching (it detects
 // the observer via `this.MutationObserver`, which is `window` in a real
@@ -36,6 +42,8 @@ function RouteWowSync({ pathname, children }) {
 
 function Layout() {
   const location = useLocation();
+  // Re-render once the New Year message is closed or read.
+  const [, setMessageHandled] = useState(false);
 
   // Scroll to top on route change (SPA equivalent of loading a new page).
   // "instant" matters: Bootstrap sets html { scroll-behavior: smooth }, which
@@ -120,6 +128,16 @@ function Layout() {
       </main>
       <Footer />
       <BackToTop />
+      {transitionPopupDue(location.pathname) && (
+        <Suspense fallback={null}>
+          <TransitionMessage
+            onDone={() => {
+              markTransitionHandled();
+              setMessageHandled(true);
+            }}
+          />
+        </Suspense>
+      )}
     </>
   );
 }
